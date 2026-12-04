@@ -52,7 +52,8 @@
     document.querySelectorAll('link[rel~="stylesheet"]').forEach(link => {
       if (legacy.test(link.href || "")) link.remove();
     });
-    const href = window.getAppUrl("/assets/files/project-reference-ui.css?v=20261124-8");
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute("content", "#0b0e14"));
+    const href = window.getAppUrl("/assets/files/project-reference-ui.css?v=20261204-2");
     let link = document.querySelector('link[data-project-reference-theme]');
     if (!link) {
       link = document.querySelector('link[rel~="stylesheet"][href*="project-reference-ui.css"]');
