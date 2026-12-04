@@ -97,3 +97,5 @@ hr{border-color:#293244!important}
 :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #a99aff70!important;outline-offset:2px!important}
 @media(max-width:760px){.nav-links{background:#0d111a!important;border-color:#293244!important}.site-header,.home-nav,.app-header,.marketing-nav{background:#0d111a!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Release check: unified dark theme, 2026-12-04 */
