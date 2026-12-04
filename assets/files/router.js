@@ -91,7 +91,7 @@
       }
     });
     let icons = root.querySelectorAll ? root.querySelectorAll('link[rel~="icon"]') : [];
-    if (root === document && !document.querySelector('link[rel~="icon"]')) {
+    if (root === document && !icons.length) {
       const icon = document.createElement("link");
       icon.rel = "icon";
       document.head.appendChild(icon);
