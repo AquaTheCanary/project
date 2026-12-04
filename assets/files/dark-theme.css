@@ -1,0 +1,99 @@
+/* Project dark design system — single authoritative layer */
+:root{
+ color-scheme:dark;
+ --pr-paper:#0b0e14;--pr-white:#151a24;--pr-ink:#f3f5fb;--pr-muted:#a1aabe;--pr-line:#293244;
+ --pr-purple:#9a8cff;--pr-purple-deep:#b6aaff;--pr-lilac:#28233f;--pr-coral:#ff927e;--pr-mint:#83d9c2;
+ --pr-radius:14px;--pr-shadow:0 18px 55px rgba(0,0,0,.28);
+ --surface-1:#111621;--surface-2:#171e2b;--surface-3:#20293a;--accent:#9384ff;
+}
+html,body{background:#0b0e14!important;color:#f3f5fb!important;color-scheme:dark!important}
+body,body.marketing,body.page-body,body.auth-page,body.login-choice-page,.page-body,.page{background:#0b0e14!important;color:#f3f5fb!important}
+body:before,body:after{opacity:.12!important}
+::selection{background:#51458c!important;color:#fff!important}
+h1,h2,h3,h4,h5,h6,.hero-title,.section-title{color:#f5f6fc!important}
+p,.muted,.subtle,.text-sub,.hero p{color:#a1aabe!important}
+a{color:#c2baff}
+:where(.site-header,.home-nav,.app-header,.nav,.m365-topbar,.marketing-nav,.choice-nav,.product-app-nav){
+ background:rgba(13,17,26,.92)!important;color:#f3f5fb!important;border-color:#293244!important;
+ box-shadow:0 1px 0 rgba(255,255,255,.025)!important;backdrop-filter:blur(22px)!important
+}
+:where(.site-header,.home-nav,.app-header,.nav,.m365-topbar,.marketing-nav,.choice-nav,.product-app-nav) a{color:#d8dced!important}
+.nav-links a,.marketing-navlinks a{color:#aab3c6!important}
+.nav-links a:hover,.marketing-navlinks a:hover,.nav-links a.active,.marketing-navlinks a.active{
+ background:#27233f!important;color:#c3baff!important
+}
+.brand-name,.marketing-brand span,.choice-brand span{display:none!important}
+.brand-logo,.nav-brand img,.marketing-brand img,.choice-brand img{object-fit:contain!important}
+:where(.card,.panel,.settings-card,.app-card,.project-card,.dashboard-card,.stat-card,.feature-card,.pricing-card,.resource-card,.form-card,.design,.product-tile,.choice-card,.library-card,.auth-layout,.auth-container,.auth-card,.auth-panel){
+ background:#141a25!important;color:#eef1fa!important;border-color:#293244!important;
+ border-radius:14px!important;box-shadow:0 12px 36px rgba(0,0,0,.18)!important
+}
+:where(.card,.panel,.settings-card,.app-card,.project-card,.dashboard-card,.stat-card,.feature-card,.pricing-card,.resource-card,.form-card,.design,.product-tile,.choice-card,.library-card):hover{
+ border-color:#4c4773!important;box-shadow:0 18px 42px rgba(0,0,0,.3)!important
+}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.form-control){
+ color:#f1f3fb!important;background:#0e131d!important;border:1px solid #303a4e!important;border-radius:9px!important
+}
+:where(input,select,textarea):focus{border-color:#9384ff!important;box-shadow:0 0 0 3px #9384ff25!important}
+::placeholder{color:#77839a!important;opacity:1}
+:where(.btn-primary-small,.btn-primary-large,.btn-submit,.btn-launch,.btn-launch-small,.marketing-cta,.btn.primary,.choice-action){
+ background:linear-gradient(115deg,#7969ee,#9b82ff)!important;border-color:#8b7bff!important;color:#fff!important;
+ border-radius:9px!important;box-shadow:0 8px 24px #7969ee30!important
+}
+:where(.btn-secondary-small,.btn-secondary,.btn-outline,.btn-secondary-large,.toolbtn,.btn-sso,.upload-label){
+ background:#1b2331!important;border-color:#354056!important;color:#e4e9f5!important;border-radius:9px!important
+}
+:where(.btn-secondary-small,.btn-secondary,.btn-outline,.btn-secondary-large,.toolbtn):hover{background:#252f42!important}
+:where(.eyebrow,.section-kicker,.section-label,.toolbar-label,.choice-eyebrow){color:#b3a8ff!important}
+footer,.footer,.marketing-footer,.choice-footer{background:#0d111a!important;color:#9ba6ba!important;border-color:#293244!important}
+footer a,.footer a{color:#c0b8ff!important}
+body.marketing .announcement{background:linear-gradient(100deg,#201b3c,#30285a)!important;color:#f4f1ff!important}
+body.marketing .marketing-hero,body.marketing .marketing-section,body.marketing .marketing-proof,body.marketing .marketing-bottom{background:transparent!important;color:#f3f5fb!important}
+body.marketing .hero-title,body.marketing .hero h1{color:#f6f7fc!important}
+body.marketing .hero p{color:#aab3c6!important}
+body.marketing .highlight-text,body.marketing .hero .highlight-text{background:linear-gradient(100deg,#a99aff,#6fd8d0)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+body.marketing .hero-badge,body.marketing .eyebrow{background:#211d36!important;border-color:#49416f!important;color:#c1b5ff!important}
+body.marketing .section-muted,.workflow-section{background:#111722!important;border-color:#293244!important}
+body.marketing .product-card,body.marketing .product-window{background:#151b27!important;border-color:#30394c!important}
+body.marketing .product-icon{background:#292343!important;color:#c2b7ff!important}
+.m365-dashboard,.workspace-content{background:#0b0e14!important;color:#eef1fa!important}
+.m365-topbar{background:#0d111a!important}
+.workspace-rail{background:#101621!important;border-color:#293244!important}
+.rail-link{color:#aeb8cb!important}
+.rail-link:hover,.rail-link.active{background:#292440!important;color:#c7bdff!important}
+.m365-welcome,.plan-tile{background:radial-gradient(ellipse at 90% 0%,#292344 0,transparent 48%),linear-gradient(120deg,#171d2a,#121722)!important;border-color:#373451!important}
+.product-tile,.m365-dashboard .project-card{background:#151b27!important;border-color:#2d374b!important}
+.m365-dashboard .create-card{background:#191a2b!important;border-color:#635b9d!important}
+body:has(.settings-shell) .settings-head{border-color:#293244!important}
+.settings-section-nav a{background:#171e2b!important;border-color:#303a4e!important;color:#c5cde0!important}
+.settings-section-nav a:hover,.settings-section-nav a.active{background:#292440!important;color:#c6bbff!important;border-color:#51477e!important}
+.settings-field span,.settings-card h2{color:#eef1fa!important}
+.settings-message{color:#a1aabe!important}
+.verified,.settings-message.success{color:#6ed6ad!important}
+.unverified,.settings-message.error{color:#ff9b9b!important}
+.auth-page{background:radial-gradient(ellipse at 10% 12%,#29234b 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#15363a 0,transparent 34%),#0b0e14!important}
+.auth-layout{background:#141a25!important;border-color:#30394c!important}
+.auth-aside{background:radial-gradient(circle at 90% 10%,#6353a7,transparent 34%),linear-gradient(150deg,#111827,#28234c 60%,#3d356d)!important}
+.auth-container{background:#141a25!important;color:#eef1fa!important}
+.auth-header h1{color:#f6f7fc!important}
+.input-group input,.input-group select,.input-group textarea,.form-control{background:#0e131d!important;color:#f1f3fb!important}
+.choice-card{background:linear-gradient(145deg,#171e2b,#111722)!important}
+.choice-icon{background:#292440!important;color:#c5baff!important}
+body:has(.canvas-app),body:has(.ready-app),body:has(.present-editor),body:has(.builder),body:has(.design-toolbar),body:has(.canvas-wrap){background:#0b0e14!important}
+:where(.canvas-app,.ready-app,.present-editor) :where(.topbar,.home-nav,.editor-toolbar,.toolbar){background:#111722!important;border-color:#293244!important;color:#eef1fa!important}
+:where(.canvas-app,.ready-app,.present-editor) :where(.panel,.files-panel,.inspect-panel,.left-panel,.right-panel,.sidebar,.slide-list,.properties-panel){background:#131a26!important;border-color:#293244!important;color:#eef1fa!important}
+:where(.canvas-app,.ready-app,.present-editor) :where(.workspace,.main,.editor-main,.stage,.canvas-stage,.builder-stage,.slide-stage,.presentation-stage){background-color:#0d121b!important;background-image:radial-gradient(#283247 .8px,transparent .8px)!important;background-size:18px 18px!important}
+:where(.canvas-app,.ready-app,.present-editor) :where(.artboard,.slide,.builder-canvas,.page-canvas,.preview-frame,.canvas){background:#fdfdfd!important;color:#171923!important;border:1px solid #3a4355!important;border-radius:5px!important;box-shadow:0 18px 55px #0008!important}
+.ready-app .editor,.ready-app .code-editor,.ready-app textarea,.ready-app pre,.ready-app .CodeMirror,.ready-app .monaco-editor{background:#0b1019!important;color:#e8edf8!important;-webkit-text-fill-color:#e8edf8!important}
+.ready-app .editor textarea,.ready-app textarea{caret-color:#f4f6ff!important}
+body:has(.design-toolbar) .design-toolbar,body:has(.design-toolbar) .builder-tools,body:has(.design-toolbar) .builder-properties{background:#131a26!important;color:#eef1fa!important;border-color:#293244!important}
+body:has(.design-toolbar) .builder-stage{background-color:#0d121b!important;background-image:radial-gradient(#283247 .8px,transparent .8px)!important}
+body:has(.design-toolbar) .builder-canvas{background:#fff!important;border-color:#3a4355!important}
+body:has(.community-shell) .hero,body:has(.layout) .hero,body:has(.grid) .hero{background:linear-gradient(110deg,#211d38,#151a25 76%)!important;border-color:#373451!important}
+body:has(.community-shell) .design,body:has(.grid) .design{background:#141a25!important;border-color:#293244!important}
+:where(.status,.save-status,.meta,.caption){color:#9da8bc!important}
+hr{border-color:#293244!important}
+[hidden]{display:none!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #a99aff70!important;outline-offset:2px!important}
+@media(max-width:760px){.nav-links{background:#0d111a!important;border-color:#293244!important}.site-header,.home-nav,.app-header,.marketing-nav{background:#0d111a!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
