@@ -323,9 +323,9 @@ async function proxyStudioApp(request) {
   const html = (await upstream.text())
     .replace(/assets\/Files\//gi, "assets/files/")
     .replace(/(?:\.\.\/)+assets\//gi, "/assets/")
-    .replaceAll("interactive-studio-icon.svg", "newp.png")
-    .replaceAll("project-mark.svg", "newp-nobg.png")
-    .replaceAll("project-logo.svg", "newp-nobg.png");
+    .replaceAll("interactive-studio-icon.svg", "modernp-tab.png")
+    .replaceAll("project-mark.svg", "modernp-hdr.png")
+    .replaceAll("project-logo.svg", "modernp-hdr.png");
   return new Response(html, {status:upstream.status,statusText:upstream.statusText,headers});
 }
 function normaliseHostname(value) {
