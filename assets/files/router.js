@@ -91,6 +91,12 @@
       }
     });
     let icons = root.querySelectorAll ? root.querySelectorAll('link[rel~="icon"]') : [];
+    if (root === document && !icons.length && document.createElement && document.head && document.head.appendChild) {
+      const icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+      icons = [icon];
+    }
     icons.forEach(icon => {
       icon.href = tabLogo;
       icon.type = "image/png";
