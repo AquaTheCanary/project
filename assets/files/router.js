@@ -76,14 +76,29 @@
 
   function repairBrandAssets(root = document) {
     const base = window.getAppUrl("/assets/images/");
-    root.querySelectorAll('img[src*="project-logo.svg"],img[src*="project-mark.svg"],img[src*="interactive-studio-icon.svg"]').forEach(img => {
-      const tabLike = /favicon|tablogo/i.test(img.alt || "");
-      const target = base + (tabLike ? "newp.png" : "newp-nobg.png");
-      if (!img.src.endsWith(tabLike ? "newp.png" : "newp-nobg.png")) img.src = target;
-      img.onerror = () => { img.onerror = null; img.src = base + "newp.png"; };
+    const headerLogo = base + "modernp-hdr.png";
+    const tabLogo = base + "modernp-tab.png";
+    root.querySelectorAll("img").forEach(img => {
+      const source = img.getAttribute("src") || "";
+      const isLegacyBrand = /(?:newp(?:-nobg)?\\.png|project-(?:logo|mark)\\.svg|interactive-studio-icon\\.svg)/i.test(source);
+      const looksLikeBrand = /(?:^|\\b)(?:project|brand|logo)(?:\\b|[-_])/i.test(img.alt || "") || /(?:project-logo|project-mark|interactive-studio-icon)/i.test(source);
+      if (isLegacyBrand || looksLikeBrand && /(?:newp|project-(?:logo|mark)|interactive-studio-icon)/i.test(source)) {
+        img.src = headerLogo;
+        img.removeAttribute("srcset");
+        img.onerror = () => { img.onerror = null; };
+      }
     });
-    root.querySelectorAll('link[rel~="icon"]').forEach(icon => {
-      if (/project-(logo|mark)\.svg|interactive-studio-icon\.svg/.test(icon.href)) icon.href = base + "newp.png";
+    let icons = root.querySelectorAll ? root.querySelectorAll('link[rel~="icon"]') : [];
+    if (root === document && !document.querySelector('link[rel~="icon"]')) {
+      const icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+      icons = [icon];
+    }
+    icons.forEach(icon => {
+      icon.href = tabLogo;
+      icon.type = "image/png";
+      icon.sizes = "any";
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => repairBrandAssets());
