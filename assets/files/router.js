@@ -67,6 +67,11 @@
     // Keep it last in the cascade so inline legacy page CSS cannot fragment
     // the shared shell. Product layout rules remain product-specific.
     document.head.appendChild(link);
+    const darkHref = window.getAppUrl("/assets/files/dark-theme.css?v=20261204-1");
+    let dark = document.querySelector("link[data-project-dark-theme]");
+    if (!dark) { dark = document.createElement("link"); dark.rel = "stylesheet"; dark.dataset.projectDarkTheme = "true"; document.head.appendChild(dark); }
+    if (dark.href !== new URL(darkHref, location.href).href) dark.href = darkHref;
+    document.head.appendChild(dark);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enforceReferenceTheme);
