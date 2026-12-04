@@ -78,11 +78,13 @@
     const base = window.getAppUrl("/assets/images/");
     const headerLogo = base + "modernp-hdr.png";
     const tabLogo = base + "modernp-tab.png";
-    root.querySelectorAll("img").forEach(img => {
+    const images = [];
+    if (root.matches && root.matches("img")) images.push(root);
+    if (root.querySelectorAll) images.push(...root.querySelectorAll("img"));
+    images.forEach(img => {
       const source = img.getAttribute("src") || "";
-      const isLegacyBrand = /(?:newp(?:-nobg)?\\.png|project-(?:logo|mark)\\.svg|interactive-studio-icon\\.svg)/i.test(source);
-      const looksLikeBrand = /(?:^|\\b)(?:project|brand|logo)(?:\\b|[-_])/i.test(img.alt || "") || /(?:project-logo|project-mark|interactive-studio-icon)/i.test(source);
-      if (isLegacyBrand || looksLikeBrand && /(?:newp|project-(?:logo|mark)|interactive-studio-icon)/i.test(source)) {
+      const isLegacyBrand = /(?:newp(?:-nobg)?\.png|project-(?:logo|mark)\.svg|interactive-studio-icon\.svg)/i.test(source);
+      if (isLegacyBrand) {
         img.src = headerLogo;
         img.removeAttribute("srcset");
         img.onerror = () => { img.onerror = null; };
