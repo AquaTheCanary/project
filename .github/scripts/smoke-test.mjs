@@ -54,6 +54,9 @@ const required = [
   ["present/editor/index.html", "project-cloud.js", "Present must load cloud persistence."],
   ["communities/design/index.html", "publicCopy", "Community detail must load a shared design before copying it."],
   ["assets/files/project-cloud.js", "shareCopy", "Project cloud persistence must support publishing a community copy."],
+  ["assets/files/project-cloud.js", '"/api/v1/projects"', "Product project saves must use the central Project API."],
+  ["assets/files/api-v1.js", "handleApiV1", "The central Project API handler must be present."],
+  ["assets/files/worker.js", '"/api/v1/"', "The Cloudflare Worker must route the central API."],
   ["communities/design/index.html", 'db.collection("forms").add', "Community imports must support Forms."],
   ["communities/design/index.html", 'db.collection("websites").doc(slug).set', "Community imports must support Sites."],
   ["assets/files/firestore.rules", "'forms', 'sites'", "Community sharing rules must allow Forms and Sites."],
@@ -83,10 +86,10 @@ for (const path of ["assets/files/style.css", "assets/files/project-reference-ui
   if (/theme-toggle|data-theme=["']dark/i.test(css)) failures.push(path + ": obsolete dark/light theme CSS remains.");
 }
 
-for (const path of ["assets/files/auth-config.js", "assets/files/auth-guard.js", "assets/files/project-cloud.js", "assets/files/firebase-rooms.js", "assets/files/render-proxy/server.js"]) {
+for (const path of ["assets/files/auth-config.js", "assets/files/auth-guard.js", "assets/files/project-cloud.js", "assets/files/firebase-rooms.js", "assets/files/render-proxy/server.js", "assets/files/api-v1.js"]) {
   try { new Function(read(path)); } catch (error) { failures.push(path + ": " + error.message); }
 }
-try { new Function(read("assets/files/worker.js").replace("export default", "const worker =") + "; return worker;"); }
+try { new Function(read("assets/files/worker.js").replace(/^import \\{ handleApiV1 \\} from ["\'][^"\']+["\'];\\s*/m, "const handleApiV1 = async () => null;\\n").replace("export default", "const worker =") + "; return worker;"); }
 catch (error) { failures.push("assets/files/worker.js: " + error.message); }
 
 const routerSource = read("assets/files/router.js");
