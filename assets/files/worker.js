@@ -724,7 +724,7 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") return proxyStudioApp(request);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
     if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed.", receivedOrigin: origin }, 403, origin);
-    if (request.method !== "POST") return json({ error: "Method not allowed." }, 405, origin);
+    if (request.method !== "POST" && !(url.pathname.startsWith("/api/v1/") && request.method === "DELETE")) return json({ error: "Method not allowed." }, 405, origin);
     try {
       const token = (request.headers.get("Authorization") || "").slice(7);
       const user = await authenticatedUser(request, env);
