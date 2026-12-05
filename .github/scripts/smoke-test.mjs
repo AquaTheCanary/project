@@ -91,7 +91,7 @@ for (const path of ["assets/files/auth-config.js", "assets/files/auth-guard.js",
 }
 try { new Function(read("assets/files/api-v1.js").replace("export async function", "async function")); }
 catch (error) { failures.push("assets/files/api-v1.js: " + error.message); }
-try { new Function(read("assets/files/worker.js").replace('import { handleApiV1 } from "./api-v1.js";\\n', "const handleApiV1 = async () => null;\\n").replace("export default", "const worker =") + "; return worker;"); }
+try { new Function(read("assets/files/worker.js").replace('import { handleApiV1 } from "./api-v1.js";', "const handleApiV1 = async () => null;").replace("export default", "const worker =") + "; return worker;"); }
 catch (error) { failures.push("assets/files/worker.js: " + error.message); }
 
 const routerSource = read("assets/files/router.js");
