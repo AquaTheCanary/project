@@ -1,6 +1,6 @@
 /* Project production interface system
-   Single light appearance. Product-specific layouts, restrained colour and predictable controls. */
-:root{color-scheme:light!important;--p-ink:#171923;--p-muted:#626879;--p-subtle:#8990a0;--p-line:#e5e7ec;--p-line-strong:#d5d9e2;--p-paper:#fff;--p-canvas:#f5f6f8;--p-panel:#fff;--p-accent:#5b55d6;--p-accent-hover:#4842bd;--p-accent-soft:#f1f0ff;--p-green:#16836c;--p-radius:10px;--p-shadow:0 1px 2px #15182708,0 8px 24px #15182708}
+   Light, expressive colour system shared across all product workspaces. */
+:root{color-scheme:light!important;--p-ink:#252541;--p-muted:#6d7088;--p-subtle:#9294a8;--p-line:#e7e8f2;--p-line-strong:#d7d8e7;--p-paper:#fff;--p-canvas:#f6f7ff;--p-panel:#fff;--p-accent:#6957e8;--p-accent-hover:#5544d1;--p-accent-soft:#f0edff;--p-green:#1c9a83;--p-coral:#ff806d;--p-blue:#4c7de9;--p-teal:#35b9a8;--p-radius:13px;--p-shadow:0 3px 10px #2525410a,0 14px 34px #2525410c}
 html,body{color-scheme:light!important;background:#fff!important;color:var(--p-ink)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{line-height:1.55}
 ::selection{background:#e7e5ff;color:#27234e}
@@ -381,3 +381,18 @@ body[data-website-page="publish"] .publish-address,body[data-website-page="publi
 body[data-website-page="publish"] .publish-address span,body[data-website-page="publish"] .publish-alternatives a{color:#4b5060!important}
 body[data-website-page="publish"] .callout{background:#f1f0ff!important;color:#514bc5!important;border-color:#e0dcff!important}
 @media(max-width:900px){body[data-website-page="publish"] .layout{grid-template-columns:1fr!important}body[data-website-page="publish"] .shell{width:calc(100% - 24px)!important;margin:22px auto 45px!important}}
+
+/* Shared colour and depth pass: no monochrome-only product surfaces. */
+html,body{background:var(--p-canvas)!important;color:var(--p-ink)!important}
+::selection{background:#e4dfff;color:#34266e}
+:where(.btn.primary,.btn-primary-large,.btn-submit,.btn-launch){background:linear-gradient(112deg,#6957e8,#8c60e8 58%,#a65ed4)!important;border-color:#6957e8!important;box-shadow:0 7px 18px #6957e82b!important}
+:where(.btn.primary,.btn-primary-large,.btn-submit,.btn-launch):hover{background:linear-gradient(112deg,#5544d1,#7950d7)!important;box-shadow:0 11px 24px #6957e83b!important}
+:where(.card,.panel,.settings-card,.app-card,.project-card,.dashboard-card,.stat-card,.feature-card,.pricing-card,.resource-card,.form-card){border-radius:var(--p-radius)!important;box-shadow:var(--p-shadow)!important}
+:where(.section-kicker,.choice-eyebrow){color:#725fe3!important}
+:where(.nav,.home-nav,.site-header,.app-header,.choice-nav,.m365-topbar){background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--p-line)!important;backdrop-filter:blur(18px)!important}
+:where(.settings-shell,.forms-shell,.apps-wrap,.shell){color:var(--p-ink)}
+:where(.settings-card,.form-card,.panel,.tool-panel){background:#fff!important;border-color:var(--p-line)!important}
+:where(input,select,textarea,.form-control){border-radius:9px!important}
+:where(input:focus,select:focus,textarea:focus){border-color:#9386ed!important;box-shadow:0 0 0 3px #6957e81c!important}
+:where(.app-card,.project-card,.feature-card,.resource-card){transition:transform .2s,border-color .2s,box-shadow .2s!important}
+:where(.app-card,.project-card,.feature-card,.resource-card):hover{transform:translateY(-3px)!important;border-color:#cfc8fb!important;box-shadow:0 16px 34px #34305f16!important}
