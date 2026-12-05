@@ -704,6 +704,20 @@ export default {
       const payload = JSON.stringify({summary,operational,total:results.length,checkedAt:new Date().toISOString(),services:results});
       return new Response(request.method==="HEAD"?null:payload,{status:200,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store, max-age=0","Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, HEAD, OPTIONS","Access-Control-Allow-Headers":"Content-Type","X-Content-Type-Options":"nosniff"}});
     }
+    // Central Project API read routes must run before the static-site GET fallback.
+    if (hostname === API_HOST && url.pathname.startsWith("/api/v1/") && (request.method === "GET" || request.method === "HEAD")) {
+      try {
+        if (url.pathname === "/api/v1/health") {
+          const apiResponse = await handleApiV1(request, null, env);
+          if (apiResponse) return apiResponse;
+        }
+        const apiUser = await authenticatedUser(request, env);
+        const apiResponse = await handleApiV1(request, apiUser, env);
+        if (apiResponse) return apiResponse;
+      } catch (error) {
+        return json({error:error?.message||"Authentication failed."},401,origin);
+      }
+    }
     // Pathflo forwards the www platform hostname to this Worker as its workers.dev
     // upstream. Serve the Studio app for browser page/navigation requests; API
     // operations remain POST requests handled below.
