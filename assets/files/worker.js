@@ -706,6 +706,7 @@ export default {
     }
     // Central Project API read routes must run before the static-site GET fallback.
     if (hostname === API_HOST && url.pathname.startsWith("/api/v1/") && (request.method === "GET" || request.method === "HEAD")) {
+      if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed." }, 403, origin);
       try {
         if (url.pathname === "/api/v1/health") {
           const apiResponse = await handleApiV1(request, null, env);
