@@ -92,8 +92,8 @@ catch (error) { failures.push("assets/files/worker.js: " + error.message); }
 const routerSource = read("assets/files/router.js");
 if (!routerSource.includes("enforceReferenceTheme")) failures.push("assets/files/router.js: canonical reference theme loader is missing.");
 if (!routerSource.includes("project-reference-ui.css?v=20261204-2")) failures.push("assets/files/router.js: canonical reference stylesheet version is stale.");
-if (!routerSource.includes("dark-theme.css?v=20261204-1")) failures.push("assets/files/router.js: canonical dark theme loader is missing.");
-if (!read("assets/files/dark-theme.css").includes(".brand-name")) failures.push("assets/files/dark-theme.css: duplicate wordmark label must be removed.");
+if (routerSource.includes("dark-theme.css")) failures.push("assets/files/router.js: retired monochrome theme must not be loaded.");
+if (!read("assets/files/project-reference-ui.css").includes("Project colourful design system")) failures.push("assets/files/project-reference-ui.css: shared colourful design system is missing.");
 if (!read("assets/files/project-reference-ui.css").includes("Project dark design system")) failures.push("assets/files/project-reference-ui.css: shared dark theme must be available to static routes.");
 for (const destination of ["/auth/personal/login/", "/auth/organisation/login/", "/auth/personal/register/", "/auth/organisation/register/", "/forms/new/"]) {
   if (!routerSource.includes('"' + destination + '"')) failures.push("assets/files/router.js: missing valid route destination " + destination);
