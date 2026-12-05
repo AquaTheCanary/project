@@ -181,3 +181,244 @@ body:has(.help-nav) .faq summary{font-weight:750}
 body:has(.help-nav) .faq p{color:#71738b}
 @media(max-width:720px){.help-nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}.help-nav a{font-size:11px}body:has(.help-nav) .grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){body:has(.help-nav) .grid{grid-template-columns:1fr}}
+
+
+/* ─────────────────────────────────────────────────────────────
+   PROJECT SITE-WIDE EXPERIENCE PASS
+   Shared page rhythm, product navigation, workspace surfaces,
+   responsive behaviour and accessible interaction states.
+   ───────────────────────────────────────────────────────────── */
+:root{
+ --pr-bg:#f6f7ff;--pr-surface:#fff;--pr-ink:#292747;--pr-muted:#74758d;
+ --pr-border:#e5e6f1;--pr-purple:#6957e8;--pr-teal:#35b9a8;
+ --pr-coral:#ff806d;--pr-radius:16px;
+}
+html{background:#f6f7ff!important;scroll-padding-top:84px}
+body:not(:has(.ready-app)):not(:has(.canvas-app)):not(:has(.present-editor)){
+ background:linear-gradient(145deg,#f7f8ff 0%,#f6f9ff 54%,#f1f9f7 100%)!important;
+ color:#292747!important;overflow-x:hidden;
+}
+:where(.site-header,.home-nav,.app-header,.nav,.top,.m365-topbar,.marketing-nav,.choice-nav,.products-nav,.status-nav){
+ min-height:64px;box-shadow:0 4px 22px #29274708!important;
+}
+:where(.site-header,.home-nav,.app-header,.nav,.top,.m365-topbar,.marketing-nav,.choice-nav,.products-nav,.status-nav) a{
+ transition:color .18s ease,opacity .18s ease;
+}
+:where(.site-header,.home-nav,.app-header,.nav,.top,.m365-topbar,.marketing-nav,.choice-nav,.products-nav,.status-nav) a:hover{color:#6957e8}
+:where(main,.settings-shell,.profile-shell,.admin-shell,.status-shell,.products-main,.help-main,.resources-shell,.solutions-shell){
+ width:min(100% - 40px,1360px);margin-left:auto;margin-right:auto;
+}
+:where(.settings-head,.admin-head,.status-heading,.profile-top,.products-intro,.section-head,.hero,.page-heading){
+ margin-bottom:28px;
+}
+:where(.settings-head h1,.admin-head h1,.status-heading h1,.profile-hero h1,.hero h1,.page-heading h1){
+ font-family:Manrope,"DM Sans",Inter,system-ui,sans-serif!important;
+ font-weight:800!important;letter-spacing:-.065em!important;line-height:1.05!important;
+}
+:where(.settings-head,.admin-head,.status-heading,.profile-card,.admin-card,.settings-card,.status-card,.status-component,.profile-section){
+ border-radius:18px!important;
+}
+:where(.settings-card,.admin-card,.profile-card,.status-card,.status-component,.settings-section,.profile-section){
+ background:#fff!important;border:1px solid #e6e6f1!important;
+ box-shadow:0 8px 28px #2927470b!important;
+}
+:where(.settings-card,.admin-card,.profile-section){padding:clamp(18px,3vw,28px)!important}
+:where(.settings-field input,.settings-field select,.settings-field textarea,.admin-field input,.admin-field select,.admin-field textarea){
+ min-height:43px;border-radius:10px!important;background:#fff!important;
+}
+:where(.settings-section-nav a,.settings-tab,.tab-button,.admin-tab){
+ border-radius:10px!important;transition:background .18s,color .18s,border-color .18s;
+}
+:where(.settings-section-nav a.active,.settings-tab.active,.tab-button.active,.admin-tab.active){
+ background:#f0edff!important;color:#5948d1!important;border-color:#dcd5ff!important;
+}
+:where(.settings-card h2,.admin-card h2,.profile-card h2,.status-card h2,.status-component h2){
+ color:#292747!important;font-weight:800!important;letter-spacing:-.035em!important;
+}
+:where(.settings-card p,.admin-card p,.profile-card p,.status-card p,.status-component p){
+ color:#74758d;
+}
+:where(.admin-grid,.settings-grid,.profile-grid,.status-grid){
+ gap:16px!important;
+}
+:where(.status-card,.status-component,.admin-card,.settings-card,.profile-card){
+ transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+:where(.status-card,.status-component):hover{
+ border-color:#d2ccfa!important;box-shadow:0 14px 34px #29274712!important;
+}
+:where(.admin-field label,.settings-field label,.profile-field label){
+ color:#5f607b!important;font-weight:750!important;
+}
+:where(.status-indicator,.status-pill,.badge,.tag){
+ border-radius:999px!important;
+}
+:where(.status-nav,.profile-top,.admin-head){
+ color:#292747!important;
+}
+body:has(.status-shell) .status-shell{padding-top:44px!important;padding-bottom:90px!important}
+body:has(.status-shell) .status-heading{
+ padding:30px 34px!important;border:1px solid #e4e2fa!important;
+ border-radius:20px!important;background:linear-gradient(120deg,#eeebff,#eef8f6 65%,#fff1e9)!important;
+}
+body:has(.status-shell) .status-heading h1{font-size:clamp(34px,5vw,52px)!important}
+body:has(.status-shell) .status-card,body:has(.status-shell) .status-component{
+ padding:22px!important;border-radius:16px!important;
+}
+body:has(.navlinks) .nav{
+ position:sticky;top:0;z-index:30;background:#ffffffed!important;
+}
+body:has(.navlinks) main{width:min(100% - 40px,1260px);margin:36px auto 80px}
+body:has(.navlinks) .hero{
+ padding:clamp(28px,5vw,58px)!important;margin:0 0 28px!important;
+ background:radial-gradient(ellipse at 90% 0%,#ded9ff 0,transparent 42%),linear-gradient(115deg,#fff,#f5f3ff 65%,#eef9f6)!important;
+ border:1px solid #e5e2f7!important;border-radius:20px!important;
+}
+body:has(.navlinks) .design{
+ padding:22px!important;border-radius:16px!important;min-width:0;
+}
+body:has(.navlinks) .design h2,body:has(.navlinks) .design h3{color:#292747!important}
+body:has(.navlinks) .design p{color:#74758d!important;line-height:1.75}
+body:has(.navlinks) .design .tag{display:inline-flex;padding:6px 9px;border-radius:7px!important}
+body:has(.navlinks) .design .tag:nth-child(3n){background:#fff0e9!important;color:#c56b57!important}
+body:has(.navlinks) .design .tag:nth-child(3n+2){background:#e5f7f2!important;color:#168b78!important}
+body:has(.profile-shell) .profile-shell,body:has(.admin-shell) .admin-shell{
+ padding-top:40px!important;padding-bottom:90px!important;
+}
+body:has(.profile-shell) .profile-card,body:has(.admin-shell) .admin-card{
+ border-radius:18px!important;padding:clamp(20px,3vw,30px)!important;
+}
+body:has(.profile-shell) .profile-avatar{
+ border:4px solid #f0edff!important;box-shadow:0 8px 22px #6957e81a!important;
+}
+body:has(.profile-shell) .profile-hero{gap:24px}
+body:has(.admin-shell) .admin-head{
+ padding:28px 32px!important;border:1px solid #e4e2fa!important;
+ border-radius:20px!important;background:linear-gradient(120deg,#eeebff,#eef8f6 65%,#fff1e9)!important;
+}
+body:has(.admin-shell) .admin-head h1{color:#292747!important}
+body:has(.admin-shell) .admin-card h2{font-size:19px!important}
+body:has(.settings-shell) .settings-shell{padding-top:38px!important}
+body:has(.settings-shell) .settings-head{
+ display:flex;flex-direction:column;gap:8px;
+}
+body:has(.settings-shell) .settings-head p{max-width:720px;line-height:1.75}
+body:has(.settings-shell) .settings-card{margin-bottom:16px!important}
+body:has(.settings-shell) .settings-card h2{font-size:20px!important}
+body:has(.settings-shell) .settings-section-nav{
+ display:flex;flex-wrap:wrap;gap:8px!important;
+}
+body:has(.settings-shell) .settings-section-nav a{
+ padding:9px 13px!important;border:1px solid transparent;
+}
+body:has(.settings-shell) .settings-section-nav a.active{
+ background:#f0edff!important;border-color:#ded8ff!important;
+}
+body:has(.m365-dashboard) .m365-dashboard{min-height:calc(100vh - 66px)}
+body:has(.m365-dashboard) .workspace-content{max-width:1600px;margin:0 auto;width:100%;padding-left:clamp(20px,4vw,58px)!important;padding-right:clamp(20px,4vw,58px)!important}
+body:has(.m365-dashboard) .product-tile{min-height:180px!important;padding:22px!important;border-radius:16px!important}
+body:has(.m365-dashboard) .product-tile h3{color:#292747!important}
+body:has(.m365-dashboard) .product-tile p{color:#74758d!important;line-height:1.7}
+body:has(.m365-dashboard) .product-tile-icon{width:48px;height:48px;border-radius:14px!important}
+body:has(.m365-dashboard) .m365-welcome{padding:clamp(26px,4vw,46px)!important}
+body:has(.m365-dashboard) .m365-welcome h1{font-size:clamp(32px,4vw,48px)!important}
+body:has(.design-toolbar) .design-toolbar{
+ background:#fff!important;color:#292747!important;border:1px solid #e3e4ef!important;
+ border-radius:14px 14px 0 0!important;padding:12px 14px!important;
+ box-shadow:0 4px 16px #29274708!important;
+}
+body:has(.design-toolbar) .toolbar-label{color:#777991!important}
+body:has(.design-toolbar) .toolbtn.compact{
+ background:#f6f5ff!important;color:#5650a7!important;border:1px solid #e4e0fa!important;
+}
+body:has(.design-toolbar) .toolbtn.compact.active{
+ background:#6957e8!important;color:#fff!important;border-color:#6957e8!important;
+}
+body:has(.design-toolbar) .builder-tools,body:has(.design-toolbar) .builder-properties{
+ background:#fff!important;color:#292747!important;border-color:#e5e6f1!important;
+}
+body:has(.design-toolbar) .builder-stage{
+ background-color:#f0f1fb!important;background-image:radial-gradient(#d9dbee .8px,transparent .8px)!important;
+ background-size:18px 18px!important;
+}
+body:has(.design-toolbar) .builder-canvas{
+ background:#fff!important;border:1px solid #e2e3ef!important;border-radius:9px!important;
+ box-shadow:0 18px 48px #28274716!important;
+}
+body:has(.design-toolbar) .builder-properties input,body:has(.design-toolbar) .builder-properties select{
+ background:#fff!important;color:#292747!important;
+}
+body:has(.forms-shell) .forms-shell,body:has(.shell) .shell{
+ max-width:1440px!important;
+}
+body:has(.forms-shell) .hero,body:has(.shell) .hero{
+ padding:clamp(22px,4vw,38px)!important;
+}
+body:has(.forms-shell) .form-card,body:has(.forms-shell) .panel{
+ border-radius:15px!important;
+}
+body:has(.canvas-app),body:has(.ready-app),body:has(.present-editor){
+ color:#292747!important;
+}
+body:has(.canvas-app) .canvas-app,body:has(.ready-app) .ready-app,body:has(.present-editor) .present-editor{
+ width:100vw!important;max-width:100vw!important;
+}
+body:has(.canvas-app) .topbar,body:has(.ready-app) .topbar,body:has(.present-editor) .bar{
+ box-shadow:0 3px 15px #29274708!important;
+}
+body:has(.canvas-app) .tools button,body:has(.ready-app) .topbar button,body:has(.present-editor) .tools button{
+ border-radius:9px!important;
+}
+body:has(.canvas-app) .tools button.active,body:has(.present-editor) .tools button.active{
+ background:#f0edff!important;color:#5948d1!important;border-color:#d7d0ff!important;
+}
+body:has(.ready-app) .ready-app .editor-area{
+ background:#20213a!important;color:#f4f3ff!important;
+}
+body:has(.ready-app) .ready-app .preview-panel{
+ background:#fff!important;border-left:1px solid #e5e6f1!important;
+}
+body:has(.ready-app) .ready-app .inspect-panel{
+ background:#fff!important;border-left:1px solid #e5e6f1!important;
+}
+body:has(.ready-app) .ready-app .files-panel{
+ background:#fff!important;border-right:1px solid #e5e6f1!important;
+}
+body:has(.ready-app) .ready-app .file.active{
+ background:#f0edff!important;color:#5948d1!important;border-color:#d7d0ff!important;
+}
+body:has(.ready-app) .ready-app .footer{
+ background:#292747!important;color:#e5e3ff!important;
+}
+body:has(.present-editor) .present-editor .side{
+ box-shadow:inset -1px 0 #e5e6f1!important;
+}
+body:has(.present-editor) .present-editor .slide.active{
+ border-color:#8979ee!important;box-shadow:0 0 0 2px #6957e81a!important;
+}
+:where(table){border-collapse:separate!important;border-spacing:0!important}
+:where(th){background:#f5f4ff!important;color:#5c5597!important;font-weight:800!important}
+:where(td,th){border-color:#e8e8f1!important}
+:where(.toast,.notice,.alert,.auth-message){border-radius:11px!important}
+:where(button:disabled,.btn:disabled){opacity:.55;cursor:not-allowed}
+:where(button:not(:disabled),.btn,a.btn){transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+:where(button:not(:disabled):hover,.btn:not(:disabled):hover){filter:saturate(1.06)}
+@media(max-width:900px){
+ body:has(.admin-shell) .admin-grid{grid-template-columns:1fr!important}
+ body:has(.status-shell) .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(.m365-dashboard) .workspace-content{padding:24px 18px!important}
+}
+@media(max-width:650px){
+ :where(main,.settings-shell,.profile-shell,.admin-shell,.status-shell,.products-main,.help-main,.resources-shell,.solutions-shell){width:min(100% - 28px,1360px)}
+ body:has(.settings-shell) .settings-shell,body:has(.profile-shell) .profile-shell,body:has(.admin-shell) .admin-shell{padding-top:22px!important}
+ body:has(.profile-shell) .profile-hero{align-items:flex-start;flex-direction:column}
+ body:has(.status-shell) .status-heading{padding:22px!important}
+ body:has(.status-shell) .status-grid{grid-template-columns:1fr!important}
+ body:has(.navlinks) main{width:calc(100% - 28px);margin:20px auto 55px}
+ body:has(.navlinks) .hero{padding:25px!important}
+ body:has(.design-toolbar) .design-toolbar{align-items:flex-start!important}
+ body:has(.m365-dashboard) .workspace-content{padding:20px 14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
