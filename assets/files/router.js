@@ -52,8 +52,8 @@
     document.querySelectorAll('link[rel~="stylesheet"]').forEach(link => {
       if (legacy.test(link.href || "")) link.remove();
     });
-    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute("content", "#0b0e14"));
-    const href = window.getAppUrl("/assets/files/project-reference-ui.css?v=20261204-2");
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute("content", "#f7f8ff"));
+    const href = window.getAppUrl("/assets/files/project-reference-ui.css?v=20261205-1");
     let link = document.querySelector('link[data-project-reference-theme]');
     if (!link) {
       link = document.querySelector('link[rel~="stylesheet"][href*="project-reference-ui.css"]');
@@ -68,11 +68,7 @@
     // Keep it last in the cascade so inline legacy page CSS cannot fragment
     // the shared shell. Product layout rules remain product-specific.
     document.head.appendChild(link);
-    const darkHref = window.getAppUrl("/assets/files/dark-theme.css?v=20261204-1");
-    let dark = document.querySelector("link[data-project-dark-theme]");
-    if (!dark) { dark = document.createElement("link"); dark.rel = "stylesheet"; dark.dataset.projectDarkTheme = "true"; document.head.appendChild(dark); }
-    if (dark.href !== new URL(darkHref, location.href).href) dark.href = darkHref;
-    document.head.appendChild(dark);
+    // Retired: the shared product UI now uses a colourful light system.
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enforceReferenceTheme);
