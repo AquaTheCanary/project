@@ -153,3 +153,31 @@ body:has(.navlinks) .btn.primary{background:var(--pr-gradient)!important}
  .products-nav nav{gap:14px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Help Centre */
+body:has(.help-nav){background:linear-gradient(180deg,#f7f8ff,#fff 58%,#f1f8f7)!important;color:var(--pr-ink)!important}
+.help-nav{display:flex;align-items:center;gap:22px}
+.help-nav a{font-size:12px;font-weight:700;color:#74758d}
+.help-nav a:last-child{padding:9px 14px;border:1px solid var(--pr-line);border-radius:9px;background:#fff;color:var(--pr-purple)}
+body:has(.help-nav) .hero{max-width:1000px;padding:84px 22px 56px}
+body:has(.help-nav) .hero .badge{background:#f0edff;border:1px solid #e3ddff;color:#6252d7}
+body:has(.help-nav) .hero h1{color:#292747}
+body:has(.help-nav) .hero .grad{background:linear-gradient(100deg,#6957e8,#a45fda,#ff806d);background-clip:text;-webkit-background-clip:text;color:transparent}
+body:has(.help-nav) .hero p{color:#71738b}
+body:has(.help-nav) .search input{background:#fff;color:#292747;border:1px solid #e1e1ef;box-shadow:0 12px 35px #2927470d}
+body:has(.help-nav) .wrap{max-width:1160px}
+body:has(.help-nav) .section-head h2{color:#292747}
+body:has(.help-nav) .section-head p{color:#777991}
+body:has(.help-nav) .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body:has(.help-nav) .card{padding:22px;border:1px solid #e6e6f1;border-radius:15px;background:#fff;box-shadow:0 7px 24px #2927470c}
+body:has(.help-nav) .card:nth-child(3n+2) .icon{background:#e5f7f2;color:#168b78}
+body:has(.help-nav) .card:nth-child(3n) .icon{background:#fff0e9;color:#c56b57}
+body:has(.help-nav) .card .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#f0edff;color:#6957e8}
+body:has(.help-nav) .card h3{color:#292747}
+body:has(.help-nav) .card p{color:#777991}
+body:has(.help-nav) .faq details{background:#fff;border:1px solid #e7e8f2;border-radius:12px;color:#292747;padding:17px 19px;margin:9px 0}
+body:has(.help-nav) .faq summary{font-weight:750}
+body:has(.help-nav) .faq p{color:#71738b}
+@media(max-width:720px){.help-nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}.help-nav a{font-size:11px}body:has(.help-nav) .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){body:has(.help-nav) .grid{grid-template-columns:1fr}}
