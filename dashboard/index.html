@@ -165,6 +165,40 @@
 
  .sidebar-account-profile{text-decoration:none!important;color:inherit!important;cursor:pointer}.sidebar-account-profile:hover{background:#f7f6ff;border-radius:10px}
 </style><link rel="stylesheet" href="../assets/files/project-reference-ui.css?v=20261124-8">
+
+<style id="project-dashboard-rebuild">
+:root{--dash-ink:#252541;--dash-muted:#71748d;--dash-line:#e7e8f2;--dash-purple:#6b58e8;--dash-coral:#ff806d;--dash-teal:#35b9a8;--dash-blue:#4c7de9}
+.m365-topbar{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #e7e8f2!important;box-shadow:0 4px 20px #28284a08!important;backdrop-filter:blur(20px)!important}
+.m365-brand{color:#282747!important;font-weight:800!important;letter-spacing:-.7px!important}
+.m365-workspace-label{color:#777991!important}
+.m365-dashboard{background:linear-gradient(145deg,#f7f7ff 0%,#f2f9f8 58%,#fff8f4 100%)!important;color:#292747!important}
+.workspace-rail{background:rgba(255,255,255,.8)!important;border-right:1px solid #e7e8f2!important;backdrop-filter:blur(18px)}
+.rail-link{border-radius:10px!important;color:#686a83!important;transition:background .18s,color .18s,transform .18s!important}
+.rail-link:hover{background:#f1efff!important;color:#6251d8!important;transform:translateX(2px)}
+.rail-link.active{background:linear-gradient(100deg,#eeeaff,#f6f1ff)!important;border:1px solid #e6e0ff!important;color:#604ed8!important}
+.workspace-content{padding-top:40px!important}
+.m365-welcome{position:relative!important;overflow:hidden!important;border:1px solid #e4e2fa!important;border-radius:20px!important;background:radial-gradient(ellipse at 95% 0%,#dcd7ff 0,transparent 42%),radial-gradient(ellipse at 75% 100%,#d8f5ef 0,transparent 35%),linear-gradient(115deg,#fff 0%,#f8f6ff 100%)!important;box-shadow:0 14px 38px #38316b0d!important}
+.m365-welcome:after{content:"";position:absolute;width:190px;height:190px;right:8%;top:-130px;border:1px solid #8f82e733;border-radius:50%;box-shadow:0 0 0 24px #8f82e711,0 0 0 48px #8f82e70b;pointer-events:none}
+.m365-welcome .section-kicker{color:#725fe3!important}
+.m365-welcome h1{color:#292747!important;letter-spacing:-1.7px!important}
+.m365-welcome p{color:#74758d!important}
+.product-tile{border:1px solid #e5e5f0!important;border-radius:16px!important;background:#fff!important;box-shadow:0 5px 18px #28284a08!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+.product-tile:hover{transform:translateY(-5px)!important;border-color:#c8c1fa!important;box-shadow:0 18px 38px #37316c16!important}
+.product-tile:nth-child(1){background:linear-gradient(145deg,#fff 65%,#eff2ff)!important}
+.product-tile:nth-child(2){background:linear-gradient(145deg,#fff 65%,#e9f8f6)!important}
+.product-tile:nth-child(3){background:linear-gradient(145deg,#fff 65%,#f2edff)!important}
+.product-tile:nth-child(4){background:linear-gradient(145deg,#fff 65%,#fff0e9)!important}
+.product-tile:nth-child(5){background:linear-gradient(145deg,#fff 65%,#fff7df)!important}
+.product-tile-icon{border-radius:13px!important}
+.present-icon{background:#e9edff!important;color:#5d58d7!important}
+.sites-icon{background:#e1f6f1!important;color:#168b78!important}
+.forms-icon{background:#eeeaff!important;color:#7659d9!important}
+.product-tile .link-action{color:#6756dc!important}
+.m365-dashboard .project-card{border-radius:14px!important;border-color:#e4e5ef!important;background:#fff!important;box-shadow:0 4px 16px #29294a08!important}
+.m365-dashboard .create-card{border:1.5px dashed #bdb4f3!important;background:linear-gradient(135deg,#f1efff,#eef9f6)!important;color:#6554d9!important}
+.recent-heading h2{color:#292747!important}
+@media(max-width:650px){.m365-welcome{border-radius:15px!important}.workspace-rail{background:#ffffffed!important}}
+</style>
 </head><body class="page-body">
 <header class="home-nav m365-topbar"><div class="nav-brand"><a class="m365-brand" href="/" data-route="/" aria-label="Project home"><img src="../assets/images/modernp-hdr.png" class="brand-logo" alt="Project"><span>Project</span></a></div><a class="topbar-status" id="topbar-status" data-state="loading" href="/status/" aria-label="View live platform status"><span class="status-dot"></span><span id="topbar-status-text">Status: Checking…</span></a></header>
 <div id="project-announcement-ticker" class="project-announcement-ticker" hidden aria-label="Project announcements"></div>
