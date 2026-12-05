@@ -28,3 +28,35 @@ The root `firebase.json` and `.firebaserc` select the existing Firebase project.
 - The current legacy collections (`rooms`, `forms`, `websites`, and related collections) are retained while the product apps migrate to the product-specific collections above.
 - **Billing constraint (important):** Firebase Cloud Storage requires the Blaze plan to provision or access buckets (requirement effective February 3, 2026). Cloud Functions deployment also requires Blaze. Do not upgrade or add billing unless you explicitly choose to. On Spark, the legacy Cloudbase Storage rules can remain in this repository, but Firebase Storage uploads/downloads will not work. We can keep Cloudbase metadata in Firestore and later connect a no-Blaze object-storage provider such as Cloudflare R2 for file bytes.
 - Authentication providers (Google, email/password, Microsoft if configured through OIDC) must be enabled in Firebase Console. Rules do not enable providers automatically.
+
+
+## Central API service (Cloudflare Workers)
+
+The Cloudflare Worker in `assets/files/worker.js` is the platform API gateway. The v1 handler is in `assets/files/api-v1.js` and is routed on the existing `interactive-studio.convexllc.workers.dev` Worker hostname.
+
+### Current v1 routes
+
+All authenticated routes require `Authorization: Bearer <Firebase ID token>`. The Worker validates the token with Firebase Identity Toolkit, then Firestore security rules authorize each database operation using that same user token.
+
+- `GET /api/v1/health` — public API health response.
+- `GET /api/v1/me` — authenticated account identity and verification state.
+- `GET /api/v1/projects?type=canvas|ready|present` — list the signed-in user's shared project documents.
+- `POST /api/v1/projects` — create or update one account-owned Canvas, Ready or Present project.
+- `GET /api/v1/projects/{id}` — load one account-owned project.
+- `DELETE /api/v1/projects/{id}` — delete one account-owned project.
+
+The browser client in `assets/files/project-cloud.js` now uses these endpoints for shared Canvas, Ready and Present project storage. Communities public-copy operations remain on their existing Firestore collection while the rest of the product APIs are migrated.
+
+### Worker secrets and deployment
+
+The Worker must have `FIREBASE_API_KEY` configured as a variable and the existing Firebase project must allow the Worker origin. Admin-only endpoints still require `FIREBASE_SERVICE_ACCOUNT_JSON` as a Worker secret. Never commit service-account JSON or private keys.
+
+Deploy the Worker from `assets/files` using Wrangler after authenticating with Cloudflare:
+
+```sh
+npx wrangler deploy
+```
+
+### Migration boundary
+
+This is the first central API slice, not yet the complete platform backend. Sites publishing/custom-domain provisioning, Forms response workflows, Communities moderation, account settings, organisation membership and admin operations still have existing Firebase/Worker-specific paths. Migrate those behind versioned API routes before removing their legacy client-side access. Keep Firestore rules as the final data-access boundary; do not weaken rules to make an endpoint work.
