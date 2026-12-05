@@ -86,9 +86,11 @@ for (const path of ["assets/files/style.css", "assets/files/project-reference-ui
   if (/theme-toggle|data-theme=["']dark/i.test(css)) failures.push(path + ": obsolete dark/light theme CSS remains.");
 }
 
-for (const path of ["assets/files/auth-config.js", "assets/files/auth-guard.js", "assets/files/project-cloud.js", "assets/files/firebase-rooms.js", "assets/files/render-proxy/server.js", "assets/files/api-v1.js"]) {
+for (const path of ["assets/files/auth-config.js", "assets/files/auth-guard.js", "assets/files/project-cloud.js", "assets/files/firebase-rooms.js", "assets/files/render-proxy/server.js"]) {
   try { new Function(read(path)); } catch (error) { failures.push(path + ": " + error.message); }
 }
+try { new Function(read("assets/files/api-v1.js").replace("export async function", "async function")); }
+catch (error) { failures.push("assets/files/api-v1.js: " + error.message); }
 try { new Function(read("assets/files/worker.js").replace(/^import \\{ handleApiV1 \\} from ["\'][^"\']+["\'];\\s*/m, "const handleApiV1 = async () => null;\\n").replace("export default", "const worker =") + "; return worker;"); }
 catch (error) { failures.push("assets/files/worker.js: " + error.message); }
 
