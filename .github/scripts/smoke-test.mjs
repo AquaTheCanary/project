@@ -96,7 +96,7 @@ catch (error) { failures.push("assets/files/worker.js: " + error.message); }
 
 const routerSource = read("assets/files/router.js");
 if (!routerSource.includes("enforceReferenceTheme")) failures.push("assets/files/router.js: canonical reference theme loader is missing.");
-if (!routerSource.includes("project-reference-ui.css?v=20261205-3")) failures.push("assets/files/router.js: canonical reference stylesheet version is stale.");
+if (!routerSource.includes("project-reference-ui.css?v=20261205-layout")) failures.push("assets/files/router.js: canonical reference stylesheet version is stale.");
 if (routerSource.includes("dark-theme.css")) failures.push("assets/files/router.js: retired monochrome theme must not be loaded.");
 if (!read("assets/files/project-reference-ui.css").includes("Project colourful design system")) failures.push("assets/files/project-reference-ui.css: shared colourful design system is missing.");
 if (!read("assets/files/project-reference-ui.css").includes("PROJECT SITE-WIDE EXPERIENCE PASS")) failures.push("assets/files/project-reference-ui.css: shared site-wide experience layer is missing.");
