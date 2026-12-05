@@ -1,3 +1,4 @@
+import { handleApiV1 } from "./api-v1.js";
 const ALLOWED_ORIGINS = new Set([
   "https://aquathecanary.github.io",
   "https://convex-project.abrdns.com",
@@ -713,6 +714,10 @@ export default {
     try {
       const token = (request.headers.get("Authorization") || "").slice(7);
       const user = await authenticatedUser(request, env);
+      if (url.pathname.startsWith("/api/v1/")) {
+        const apiResponse = await handleApiV1(request, user, env);
+        if (apiResponse) return apiResponse;
+      }
       if (url.pathname.startsWith("/admin/")) return await adminRequest(request,user,env);
       if (url.pathname === "/registerBuiltInHosts") {
         if (!user.emailVerified) return json({ error: "Verify your email before publishing built-in addresses." }, 403, origin);
