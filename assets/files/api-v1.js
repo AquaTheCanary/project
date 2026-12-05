@@ -112,7 +112,13 @@ export async function handleApiV1(request, user, env) {
         metadata: body.metadata && typeof body.metadata === "object" && !Array.isArray(body.metadata) ? body.metadata : {},
         updatedAt: new Date().toISOString()
       };
-      const saved = await firestore(base + "/" + encodeURIComponent(data.id), request, user, env, "PATCH", documentBody(data));
+      let saved;
+      try {
+        saved = await firestore(base + "/" + encodeURIComponent(data.id), request, user, env, "PATCH", documentBody(data));
+      } catch (error) {
+        if (error.status !== 404) throw error;
+        saved = await firestore(base + "?documentId=" + encodeURIComponent(data.id), request, user, env, "POST", documentBody(data));
+      }
       return response({ project: { id: data.id, ...data }, updateTime: saved.updateTime || null }, 200, origin);
     }
     if (parts.length === 4 && validId(id) && request.method === "GET") {
@@ -125,6 +131,7 @@ export async function handleApiV1(request, user, env) {
     }
     return response({ error: "Project API route not found." }, 404, origin);
   } catch (error) {
+    if (error.status === 404 && parts.length === 4 && request.method === "GET") return response({ project: null }, 200, origin);
     const status = error.status === 404 ? 404 : error.status === 403 ? 403 : error.status === 400 ? 400 : 502;
     return response({ error: error.message || "Project API request failed." }, status, origin);
   }
