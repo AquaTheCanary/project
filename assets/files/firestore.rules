@@ -68,19 +68,28 @@ service cloud.firestore {
 
 
     match /forms/{formId} {
-      allow create: if signedIn()
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.title is string
-        && request.resource.data.title.size() <= 160
-        && request.resource.data.fields is list
-        && request.resource.data.fields.size() <= 40;
-      allow get: if resource == null || resource.data.get('published', false) == true || owns(resource.data);
-      allow list: if signedIn() && resource.data.get('ownerUid', '') == request.auth.uid;
-      allow update: if owns(resource.data)
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.fields is list
-        && request.resource.data.fields.size() <= 40;
-      allow delete: if owns(resource.data);
+      function formOwner() {
+        return signedIn() && resource.data.ownerUid == request.auth.uid;
+      }
+      function validForm(data) {
+        return data.ownerUid == request.auth.uid
+          && data.title is string
+          && data.title.size() > 0
+          && data.title.size() <= 160
+          && data.fields is list
+          && data.fields.size() <= 40
+          && data.published is bool;
+      }
+      // Owners can manage drafts; published forms can be opened publicly by ID.
+      allow get: if (resource == null)
+        || resource.data.get('published', false) == true
+        || formOwner();
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && validForm(request.resource.data);
+      allow update: if formOwner()
+        && validForm(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if formOwner();
     }
     match /formResponses/{responseId} {
       function publishedForm() {
@@ -118,40 +127,51 @@ service cloud.firestore {
       allow delete: if owns(resource.data);
     }
     match /websitePaths/{publicSlug} {
-      // Public slugs are non-secret routing metadata used by the published viewer.
+      // The public viewer needs direct access to a single published slug.
+      // Mutations are permitted only when the referenced website belongs to the caller.
+      function ownsReferencedWebsite(data) {
+        return signedIn()
+          && data.websiteSlug is string
+          && exists(/databases/$(database)/documents/websites/$(data.websiteSlug))
+          && get(/databases/$(database)/documents/websites/$(data.websiteSlug)).data.ownerUid == request.auth.uid;
+      }
       allow get: if true;
-      allow list: if signedIn() && resource.data.get('ownerUid', '') == request.auth.uid;
-      allow create: if signedIn()
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if ownsReferencedWebsite(request.resource.data)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.publicSlug == publicSlug
-        && request.resource.data.websiteSlug is string
         && request.resource.data.status in ['draft', 'published'];
-      allow update: if signedIn()
+      allow update: if ownsReferencedWebsite(resource.data)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.publicSlug == publicSlug
         && request.resource.data.websiteSlug == resource.data.websiteSlug
-        && owns(get(/databases/$(database)/documents/websites/$(resource.data.websiteSlug)).data)
         && request.resource.data.status in ['draft', 'published'];
-      allow delete: if owns(resource.data)
-        || owns(get(/databases/$(database)/documents/websites/$(resource.data.websiteSlug)).data);
+      allow delete: if ownsReferencedWebsite(resource.data)
+        && resource.data.ownerUid == request.auth.uid;
     }
 
     match /websiteHosts/{hostname} {
-      allow create: if signedIn()
+      function ownsHostWebsite(data) {
+        return signedIn()
+          && data.websiteSlug is string
+          && exists(/databases/$(database)/documents/websites/$(data.websiteSlug))
+          && get(/databases/$(database)/documents/websites/$(data.websiteSlug)).data.ownerUid == request.auth.uid;
+      }
+      allow create: if ownsHostWebsite(request.resource.data)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.hostname == hostname
-        && request.resource.data.websiteSlug is string
         && request.resource.data.status in ['draft', 'published'];
-      allow get: if resource == null
+      allow get: if (resource == null)
         || resource.data.get('status', '') == 'published'
-        || owns(resource.data);
-      allow list: if signedIn() && resource.data.get('ownerUid', '') == request.auth.uid;
-      allow update: if owns(resource.data)
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow update: if ownsHostWebsite(resource.data)
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.hostname == hostname
         && request.resource.data.websiteSlug == resource.data.websiteSlug
         && request.resource.data.status in ['draft', 'published'];
-      allow delete: if owns(resource.data);
+      allow delete: if ownsHostWebsite(resource.data)
+        && resource.data.ownerUid == request.auth.uid;
     }
     match /websiteDomains/{hostname} {
       allow create: if signedIn()
