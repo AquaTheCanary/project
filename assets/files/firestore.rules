@@ -69,7 +69,7 @@ service cloud.firestore {
 
     match /forms/{formId} {
       function formOwner() {
-        return signedIn() && resource.data.ownerUid == request.auth.uid;
+        return owns(resource.data);
       }
       function validForm(data) {
         return data.ownerUid == request.auth.uid
