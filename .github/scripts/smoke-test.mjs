@@ -73,6 +73,18 @@ for (const [path, needle, message] of required) {
   if (!read(path).includes(needle)) failures.push(path + ": " + message);
 }
 
+const contentChecks = [
+  ["help/index.html", "https://interactivestudio.abrdns.com", "Help must not link to the retired Interactive Studio website."],
+  ["resources/index.html", "/help/setup/organisation/", "Resources must not link to an unimplemented organisation setup route."],
+  ["resources/index.html", "organisation setup request form", "Resources must not promise a request form that does not exist."],
+  ["legal/privacy-policy/index.html", "https://interactivestudio.abrdns.com", "Privacy policy must reference the current Project website."],
+  ["legal/terms-of-service/index.html", "https://interactivestudio.abrdns.com", "Terms must reference the current Project website."],
+  ["assets/files/published-sites-static/index.html", "Interactive Studio", "Published website fallback must use current Project branding."]
+];
+for (const [path, stale, message] of contentChecks) {
+  if (read(path).includes(stale)) failures.push(path + ": " + message);
+}
+
 const appHtmlFiles = htmlFiles.filter(file => relative(root, file) !== "assets/files/published-sites-static/index.html");
 for (const file of appHtmlFiles) {
   const html = readFileSync(file, "utf8");
