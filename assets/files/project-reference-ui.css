@@ -502,3 +502,15 @@ body:has(.m365-dashboard) .product-tile{min-height:230px!important;padding:26px!
 body:has(.m365-dashboard) .product-tile-icon{width:54px!important;height:54px!important;border-radius:16px!important}
 @media(max-width:650px){body:has(.m365-dashboard) .workspace-rail{position:static!important;height:auto!important}}
 
+
+/* Convex system alignment: the public Project pages use the same vibrant product palette. */
+:root{--reference-ink:#20284a;--reference-muted:#65708f;--reference-blue:#536cf0;--reference-violet:#8264f6;--reference-mint:#62d8cf;--reference-line:#dce3f5}
+html,body{background:radial-gradient(ellipse at 12% 0%,#e2e9ff 0,transparent 35%),radial-gradient(ellipse at 92% 8%,#dff8f4 0,transparent 27%),#f4f6ff!important;color:#20284a!important}
+body.marketing{background:transparent!important}
+.marketing-nav,.site-header,.home-nav{background:rgba(255,255,255,.9)!important;border-color:#dce3f5!important;backdrop-filter:blur(20px)!important}
+.marketing-hero{background:radial-gradient(ellipse at 85% 15%,#e2eaff 0,transparent 38%),linear-gradient(130deg,#f1f4ff,#f8faff)!important;border-radius:0 0 34px 34px}
+.marketing-hero h1,.hero h1{color:#20284a!important}
+.marketing-hero h1 em,.marketing-hero .gradient-text{background:linear-gradient(100deg,#536cf0,#8264f6 55%,#37bba9)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.marketing-cta,.btn-launch,.btn-primary-large,.btn-primary-small{background:linear-gradient(110deg,#536cf0,#8264f6)!important;border-color:transparent!important;color:#fff!important;border-radius:12px!important;box-shadow:0 9px 22px #536cf02b!important}
+.marketing-section,.detail-section,.showcase-section,.principles-section,.faq-section{background:transparent!important}
+.card,.panel,.feature-card,.product-card,.project-card{border-radius:19px!important;border-color:#dce3f5!important;box-shadow:0 10px 30px #354d9910!important}
