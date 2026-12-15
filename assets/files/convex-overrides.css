@@ -60,3 +60,38 @@ html body.marketing .marketing-cta{background:linear-gradient(112deg,#536cf0,#82
 html body.marketing .marketing-hero p,html body.marketing .section-lead{color:#66718f!important}
 html body.marketing .marketing-section,html body.marketing .detail-section,html body.marketing .showcase-section,html body.marketing .principles-section,html body.marketing .faq-section{background:transparent!important}
 html body.marketing .announcement{background:#25284b!important}
+
+/* CONVEX DESIGN SYSTEM · ROUTE-WIDE OVERRIDES */
+:root{color-scheme:light!important;--cv-ink:#20284a;--cv-muted:#65708f;--cv-line:#dce3f5;--cv-blue:#536cf0;--cv-violet:#8264f6;--cv-aqua:#42bfae;--cv-page:#f3f5ff;--cv-surface:#fff}
+html{background:var(--cv-page)!important;color:var(--cv-ink)!important}
+body:not(.marketing){background:radial-gradient(ellipse at 8% 0%,#e2e9ff 0,transparent 34%),radial-gradient(ellipse at 92% 8%,#dff8f4 0,transparent 28%),#f3f5ff!important;color:var(--cv-ink)!important}
+:where(h1,h2,h3,h4){letter-spacing:-.04em}
+:where(.site-header,.home-nav,.app-header,.m365-topbar,.choice-nav,.topbar){background:rgba(255,255,255,.9)!important;border-color:var(--cv-line)!important;backdrop-filter:blur(22px)!important}
+:where(.btn-primary-small,.btn-primary-large,.btn-submit,.btn-launch,.btn-launch-small,.btn.primary,.btn-primary,.button-primary){background:linear-gradient(112deg,var(--cv-blue),var(--cv-violet))!important;border-color:transparent!important;color:#fff!important;border-radius:12px!important;box-shadow:0 8px 20px #536cf02a!important}
+:where(.btn-secondary-small,.btn-secondary-large,.btn-secondary,.btn-outline,.toolbtn,.btn-plain,.btn-ghost){border-radius:12px!important;border-color:var(--cv-line)!important;background:#fff!important;color:#3d486d!important}
+:where(.feature-card,.pricing-card,.solution-card,.contact-card,.download-card,.settings-card,.app-card,.project-card,.tool-panel,.auth-container,.panel,.card,.choice-card){border-radius:18px!important;border-color:var(--cv-line)!important;box-shadow:0 8px 26px #354b9910!important}
+:where(.feature-card,.project-card,.app-card,.pricing-card,.solution-card,.choice-card):hover{border-color:#bdc8ff!important;box-shadow:0 16px 38px #4053a51a!important;transform:translateY(-3px)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:11px!important;border-color:#d6def2!important;background:#fff!important;color:var(--cv-ink)!important}
+:where(input:focus,select:focus,textarea:focus){border-color:#8595f5!important;box-shadow:0 0 0 3px #667bf01c!important}
+:where(.section-kicker,.hero-badge,.eyebrow,.choice-eyebrow){color:#5d6be0!important}
+:where(.m365-dashboard .workspace-rail){background:linear-gradient(180deg,#f8f9ff,#edf1ff)!important;border-color:var(--cv-line)!important}
+:where(.m365-dashboard .rail-link){border-radius:11px!important}
+:where(.m365-dashboard .rail-link.active){background:linear-gradient(100deg,#e6eaff,#f1edff)!important;color:#4e5fdb!important}
+:where(.m365-dashboard .m365-welcome){padding:30px!important;border:1px solid var(--cv-line)!important;border-radius:22px!important;background:radial-gradient(ellipse at 92% 0%,#dff8f4 0,transparent 35%),linear-gradient(115deg,#fff,#f0f3ff)!important;box-shadow:0 12px 32px #4657a50d!important}
+:where(.m365-dashboard .product-tile){border-radius:18px!important;background:linear-gradient(145deg,#fff,#f7f8ff)!important;border-color:var(--cv-line)!important}
+:where(.m365-dashboard .product-tile-icon){border-radius:14px!important}
+:where(.settings-section-nav a.active,.settings-section-nav a:hover){background:#edf0ff!important;color:#5364d8!important}
+:where(.auth-aside){background:radial-gradient(ellipse at 85% 0%,#dff8f4 0,transparent 35%),linear-gradient(140deg,#e9edff,#f8f9ff)!important}
+:where(.auth-aside h2){color:var(--cv-ink)!important}
+:where(.page-hero){background:radial-gradient(ellipse at 90% 0%,#e1eaff 0,transparent 36%),linear-gradient(130deg,#f3f5ff,#fafbff)!important}
+:where(.work .bar,.work .tools,.work .side,.work .foot,.builder-tools,.builder-properties){background:#fff!important;border-color:var(--cv-line)!important}
+:where(.work .stage,.work .canvas-wrap){background:linear-gradient(145deg,#edf0fa,#f8f9ff)!important}
+:where(.work .thumb.active,.builder .layer-item.active){background:#e9edff!important;border-color:#aebafa!important}
+:where(.builder-stage){background:radial-gradient(circle,#dfe5f7 1px,transparent 1px),#f3f5fb!important;background-size:18px 18px!important}
+:where(.builder-canvas){box-shadow:0 18px 50px #303a5b18!important;border-radius:8px!important}
+:where(.modal,.create-modal,.publish-modal){background:#fff!important;border:1px solid var(--cv-line)!important;border-radius:20px!important;box-shadow:0 30px 90px #26355a2b!important}
+:where(.site-footer,footer){border-color:var(--cv-line)!important}
+:where(.form-field,.settings-field,.field){color:var(--cv-ink)!important}
+:where(.empty-state,.notice,.alert){border-radius:15px!important}
+@media(max-width:760px){:where(.m365-dashboard .m365-welcome){padding:21px!important}:where(.settings-shell,.forms-shell,.apps-wrap){padding-inline:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
