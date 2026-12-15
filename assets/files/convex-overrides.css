@@ -47,3 +47,16 @@ html body .work .stage,html body .work .canvas-wrap{background:linear-gradient(1
 html body .builder-stage{background:radial-gradient(circle,#dfe5f7 1px,transparent 1px),#f3f5fb!important;background-size:18px 18px!important}
 html body .modal,html body .create-modal,html body .publish-modal{background:#fff!important;border:1px solid #dce3f5!important;border-radius:20px!important}
 html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{border:1px solid #d6def2!important;border-radius:11px!important;background:#fff!important}
+
+/* Project public-facing pages */
+html body.marketing{background:radial-gradient(ellipse at 8% 0%,#e3e9ff 0,transparent 34%),radial-gradient(ellipse at 94% 8%,#ddf7f2 0,transparent 30%),#f4f6ff!important;color:#20284a!important}
+html body.marketing .marketing-nav,html body.marketing .home-nav,html body.marketing .site-header{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #dce3f5!important;backdrop-filter:blur(22px)!important}
+html body.marketing .marketing-navlinks a{color:#606b8a!important}
+html body.marketing .marketing-navlinks a:hover{color:#536cf0!important}
+html body.marketing .marketing-hero{background:radial-gradient(ellipse at 88% 18%,#dff8f4 0,transparent 35%),radial-gradient(ellipse at 5% 0%,#e2e9ff 0,transparent 38%),linear-gradient(130deg,#f0f3ff,#f9faff)!important}
+html body.marketing .marketing-hero h1{color:#20284a!important;letter-spacing:-.075em!important}
+html body.marketing .marketing-hero h1 span,html body.marketing .marketing-hero h1 em,html body.marketing .marketing-hero .gradient-text{background:linear-gradient(100deg,#536cf0,#8264f6 55%,#42bfae)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html body.marketing .marketing-cta{background:linear-gradient(112deg,#536cf0,#8264f6)!important;color:#fff!important;border:0!important;border-radius:12px!important;box-shadow:0 9px 22px #536cf02b!important}
+html body.marketing .marketing-hero p,html body.marketing .section-lead{color:#66718f!important}
+html body.marketing .marketing-section,html body.marketing .detail-section,html body.marketing .showcase-section,html body.marketing .principles-section,html body.marketing .faq-section{background:transparent!important}
+html body.marketing .announcement{background:#25284b!important}
