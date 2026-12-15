@@ -32,3 +32,18 @@ body:not(.marketing){background:radial-gradient(ellipse at 8% 0%,#e2e9ff 0,trans
 :where(.modal,.create-modal,.publish-modal){border:1px solid var(--cv-line)!important;border-radius:20px!important;box-shadow:0 30px 90px #26355a2b!important}
 :where(.site-footer,footer){border-color:var(--cv-line)!important}
 @media(max-width:700px){:where(.m365-dashboard .m365-welcome){padding:21px!important}}
+
+/* Cascade hardening: ensure the shared product layer wins over legacy page rules. */
+html body .feature-card,html body .pricing-card,html body .solution-card,html body .contact-card,html body .download-card,html body .settings-card,html body .app-card,html body .project-card,html body .tool-panel,html body .auth-container,html body .panel,html body .card{background:linear-gradient(145deg,#fff,#f7f8ff)!important;border:1px solid #dce3f5!important;border-radius:18px!important;box-shadow:0 8px 26px #354b9910!important}
+html body .btn-primary-small,html body .btn-primary-large,html body .btn-submit,html body .btn-launch,html body .btn-launch-small,html body .btn.primary,html body .btn-primary{background:linear-gradient(112deg,#536cf0,#8264f6)!important;border:0!important;color:#fff!important;border-radius:12px!important}
+html body .btn-secondary-small,html body .btn-secondary-large,html body .btn-secondary,html body .btn-outline,html body .toolbtn{background:#fff!important;border:1px solid #dce3f5!important;color:#3d486d!important;border-radius:12px!important}
+html body .m365-topbar,html body .home-nav,html body .site-header,html body .app-header{background:rgba(255,255,255,.9)!important;border-bottom:1px solid #dce3f5!important}
+html body .m365-dashboard .workspace-rail{background:linear-gradient(180deg,#f8f9ff,#edf1ff)!important;border-right:1px solid #dce3f5!important}
+html body .m365-dashboard .rail-link.active{background:linear-gradient(100deg,#e6eaff,#f1edff)!important;color:#4e5fdb!important}
+html body .m365-dashboard .m365-welcome{background:radial-gradient(ellipse at 92% 0%,#dff8f4 0,transparent 35%),linear-gradient(115deg,#fff,#f0f3ff)!important;border:1px solid #dce3f5!important;border-radius:22px!important}
+html body .m365-dashboard .product-tile{background:linear-gradient(145deg,#fff,#f7f8ff)!important;border:1px solid #dce3f5!important;border-radius:18px!important}
+html body .work .bar,html body .work .tools,html body .work .side,html body .work .foot,html body .builder-tools,html body .builder-properties{background:#fff!important;border-color:#dce3f5!important}
+html body .work .stage,html body .work .canvas-wrap{background:linear-gradient(145deg,#edf0fa,#f8f9ff)!important}
+html body .builder-stage{background:radial-gradient(circle,#dfe5f7 1px,transparent 1px),#f3f5fb!important;background-size:18px 18px!important}
+html body .modal,html body .create-modal,html body .publish-modal{background:#fff!important;border:1px solid #dce3f5!important;border-radius:20px!important}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]),html body select,html body textarea{border:1px solid #d6def2!important;border-radius:11px!important;background:#fff!important}
