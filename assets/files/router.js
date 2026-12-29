@@ -78,15 +78,15 @@
 
   function repairBrandAssets(root = document) {
     const base = window.getAppUrl("/assets/images/");
-    const headerLogo = base + "modernp-hdr.png";
-    const tabLogo = base + "modernp-tab.png";
+    const headerLogo = base + "Newer%20Project%20icons.png";
+    const tabLogo = base + "Newer%20Project%20icons.png";
     const images = [];
     if (root.matches && root.matches("img")) images.push(root);
     if (root.querySelectorAll) images.push(...root.querySelectorAll("img"));
     images.forEach(img => {
       const source = img.getAttribute("src") || "";
-      const isLegacyBrand = /(?:newp(?:-nobg)?\.png|project-(?:logo|mark)\.svg|interactive-studio-icon\.svg)/i.test(source);
-      if (isLegacyBrand) {
+      const isProjectBrand = /(?:newp(?:-nobg)?\.png|modernp-(?:hdr|tab)\.png|project-(?:logo|mark)\.svg|interactive-studio-icon\.svg)/i.test(source);
+      if (isProjectBrand) {
         img.src = headerLogo;
         img.removeAttribute("srcset");
         img.onerror = () => { img.onerror = null; };
