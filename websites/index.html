@@ -282,7 +282,7 @@ body[data-website-page=editor]{background:#f7f7fa!important;color:#20212a!import
     <label class="field"><span>Publish destination</span><select id="publish-target"><option value="builtin">Free Project address</option><option value="custom">A custom domain I own</option></select></label>
     <div id="builtin-publish-fields">
       <label class="field"><span>Public website name</span><input id="publish-subdomain" maxlength="40" placeholder="my-business" autocomplete="off"></label>
-      <p class="muted">Your free address will be <strong>convex-project.abrdns.com/sites/view/your-site</strong>. Your six-digit website ID will also redirect here.</p>
+      <p class="muted">Your free address will be <strong>convex-project.cc.cd/sites/view/your-site</strong>. Your six-digit website ID will also redirect here.</p>
     </div>
     <div id="custom-publish-fields" class="hidden">
       <div class="domainbox"><h4>Connect a domain you own</h4><p class="muted">Enter a hostname such as www.example.com. If it is in your connected ClouDNS account, Project will create the exact CNAME and certificate-validation records automatically. Otherwise, the DNS records you need will be shown here. Free Project addresses use wildcard DNS and HTTPS, so they are ready without per-site setup. Custom domains are separate: connect a domain you own, point its CNAME to the target shown, and complete the DNS verification records. Automatic HTTPS for custom domains requires the platform custom-hostname service to be configured.</p>
@@ -299,7 +299,7 @@ body[data-website-page=editor]{background:#f7f7fa!important;color:#20212a!import
   </div>
 </div><script>
 (function(){
-const $=id=>document.getElementById(id),API="https://interactive-studio.convexllc.workers.dev",PLATFORM="www.convex-project.abrdns.com";
+const $=id=>document.getElementById(id),API="https://interactive-studio.convexllc.workers.dev",PLATFORM="www.convex-project.cc.cd";
 let user=null,db=null,active=null,domains={},sections=[],selectedSection=0,dragSection=-1,profileHandle="",guest=new URLSearchParams(location.search).get("guest")==="1";
 const ids=["site-name","description","eyebrow","headline","subheadline","body-copy","button-label","button-url","accent","background"];
 function msg(id,text,type){$(id).textContent=text;$(id).className="message"+(type?" "+type:"")}
