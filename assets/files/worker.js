@@ -1,8 +1,8 @@
 import { handleApiV1 } from "./api-v1.js";
 const ALLOWED_ORIGINS = new Set([
   "https://aquathecanary.github.io",
-  "https://convex-project.abrdns.com",
-  "https://www.convex-project.abrdns.com",
+  "https://convex-project.cc.cd",
+  "https://www.convex-project.cc.cd",
   "https://interactivestudio.abrdns.com",
   "https://www.interactivestudio.abrdns.com",
   "https://is-sites.abrdns.com",
@@ -77,7 +77,7 @@ function renderPublishedSite(site, hostname) {
   return new Response(html,{status:200,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=60, s-maxage=60","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https: data:; font-src https:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"}});
 }
 function notPublished(hostname) {
-  const html = "<!doctype html><html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Website not found</title><body style='font:16px system-ui;background:#f7f8fc;color:#252638;display:grid;place-items:center;min-height:100vh;margin:0'><main style='max-width:520px;padding:32px;text-align:center;background:white;border:1px solid #e7e8f0;border-radius:18px'><h1 style='letter-spacing:-.05em'>This website isn't published yet.</h1><p style='color:#73788a'>The address <b>" + escapeHTML(hostname) + "</b> is not connected to a published Interactive Studio website.</p><a href='https://convex-project.abrdns.com/websites/' style='color:#635bff;font-weight:700'>Create a website with Interactive Studio</a></main></body></html>";
+  const html = "<!doctype html><html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Website not found</title><body style='font:16px system-ui;background:#f7f8fc;color:#252638;display:grid;place-items:center;min-height:100vh;margin:0'><main style='max-width:520px;padding:32px;text-align:center;background:white;border:1px solid #e7e8f0;border-radius:18px'><h1 style='letter-spacing:-.05em'>This website isn't published yet.</h1><p style='color:#73788a'>The address <b>" + escapeHTML(hostname) + "</b> is not connected to a published Interactive Studio website.</p><a href='https://convex-project.cc.cd/websites/' style='color:#635bff;font-weight:700'>Create a website with Interactive Studio</a></main></body></html>";
   return new Response(html, {status:404,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 }
 async function verifyApexlyRequest(request, env) {
@@ -127,7 +127,7 @@ async function serveMainDomainPath(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
   const host = String(request.headers.get("X-IS-Original-Host") || url.hostname).toLowerCase();
-  if (host !== "convex-project.abrdns.com" && host !== "www.convex-project.abrdns.com") return null;
+  if (host !== "convex-project.cc.cd" && host !== "www.convex-project.cc.cd") return null;
   const match = url.pathname.match(/^\/sites\/view\/([^/]+)\/?$/i);
   if (!match) return null;
   let path;
@@ -138,7 +138,7 @@ async function serveMainDomainPath(request, env) {
     if (!site || site.status !== "published") return notPublished(path);
     const publicSlug = String(site.publicSlug || "").toLowerCase();
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(publicSlug)) return notPublished(path);
-    return Response.redirect(new URL("https://convex-project.abrdns.com/sites/view/" + publicSlug + url.search), 301);
+    return Response.redirect(new URL("https://convex-project.cc.cd/sites/view/" + publicSlug + url.search), 301);
   }
   const mapping = await readPublicDocument("websitePaths", path, env);
   if (!mapping || mapping === false || mapping.status !== "published" || !mapping.websiteSlug) return notPublished(path);
@@ -150,14 +150,14 @@ async function serveMainDomainPath(request, env) {
 }
 function legacyProductPath(host, pathname) {
   const hostMap = {
-    "presentr.convex-project.abrdns.com": "/present/",
-    "www.presentr.convex-project.abrdns.com": "/present/",
-    "siteify.convex-project.abrdns.com": "/sites/",
-    "www.siteify.convex-project.abrdns.com": "/sites/",
-    "formr.convex-project.abrdns.com": "/forms/",
-    "www.formr.convex-project.abrdns.com": "/forms/",
-    "cloudbase.convex-project.abrdns.com": "/products/",
-    "www.cloudbase.convex-project.abrdns.com": "/products/"
+    "presentr.convex-project.cc.cd": "/present/",
+    "www.presentr.convex-project.cc.cd": "/present/",
+    "siteify.convex-project.cc.cd": "/sites/",
+    "www.siteify.convex-project.cc.cd": "/sites/",
+    "formr.convex-project.cc.cd": "/forms/",
+    "www.formr.convex-project.cc.cd": "/forms/",
+    "cloudbase.convex-project.cc.cd": "/products/",
+    "www.cloudbase.convex-project.cc.cd": "/products/"
   };
   const base = hostMap[String(host || "").toLowerCase()];
   if (!base) return null;
@@ -192,11 +192,11 @@ async function proxyStudioApp(request) {
   const requestHost = String(request.headers.get("X-IS-Original-Host") || incoming.hostname).toLowerCase();
   let pathname = incoming.pathname;
   const legacyPath = legacyProductPath(requestHost, pathname);
-  if (legacyPath) return Response.redirect("https://www.convex-project.abrdns.com" + legacyPath + incoming.search, 301);
+  if (legacyPath) return Response.redirect("https://www.convex-project.cc.cd" + legacyPath + incoming.search, 301);
   // Firebase Auth redirect helpers must be served from the app's own origin.
   // Proxy the complete reserved Firebase helper namespace to the project's
   // Firebase Hosting auth handler, preserving method, query, body and headers.
-  if ((requestHost === "www.convex-project.abrdns.com" || requestHost === "convex-project.abrdns.com") && pathname.startsWith("/__/")) {
+  if ((requestHost === "www.convex-project.cc.cd" || requestHost === "convex-project.cc.cd") && pathname.startsWith("/__/")) {
     const firebaseTarget = new URL("https://convexllc-project.firebaseapp.com" + pathname + incoming.search);
     const firebaseResponse = await fetch(new Request(firebaseTarget.toString(), request));
     const firebaseHeaders = new Headers(firebaseResponse.headers);
@@ -592,8 +592,8 @@ async function firebaseAdminRequest(path, options, env) {
   return data;
 }
 async function adminRequest(request, user, env) {
-  if (!user.emailVerified || user.email.toLowerCase() !== "admin@convex-project.abrdns.com") {
-    return json({error:"Admin access requires the verified admin@convex-project.abrdns.com account."},403,request.headers.get("Origin")||"");
+  if (!user.emailVerified || user.email.toLowerCase() !== "admin@convex-project.cc.cd") {
+    return json({error:"Admin access requires the verified admin@convex-project.cc.cd account."},403,request.headers.get("Origin")||"");
   }
   const url = new URL(request.url), body = await request.json().catch(()=>({}));
   if (url.pathname === "/admin/users/list") {
@@ -635,7 +635,7 @@ export default {
     const url = new URL(request.url);
     const hostname = url.hostname.toLowerCase();
     const legacyProductTarget = legacyProductPath(hostname, url.pathname);
-    if (legacyProductTarget) return Response.redirect("https://www.convex-project.abrdns.com" + legacyProductTarget + url.search, 301);
+    if (legacyProductTarget) return Response.redirect("https://www.convex-project.cc.cd" + legacyProductTarget + url.search, 301);
     // Render forwards wildcard site traffic through this authenticated gateway.
     // Only trust a single-label hostname inside our delegated sites zone.
     const renderProxyToken = request.headers.get("X-IS-Proxy-Token") || "";
@@ -649,7 +649,7 @@ export default {
       const originalHost = String(request.headers.get("X-IS-Original-Host") || "").trim().toLowerCase().replace(/:\\d+$/, "");
       const suffix = "." + PLATFORM_HOST;
       const label = originalHost.endsWith(suffix) ? originalHost.slice(0, -suffix.length) : "";
-      const isMainSiteHost = originalHost === "convex-project.abrdns.com" || originalHost === "www.convex-project.abrdns.com";
+      const isMainSiteHost = originalHost === "convex-project.cc.cd" || originalHost === "www.convex-project.cc.cd";
       if (isMainSiteHost) {
         const publishedPath = await serveMainDomainPath(request, env);
         if (publishedPath) return publishedPath;
@@ -668,7 +668,7 @@ export default {
       if (!customerHost) return new Response("Forbidden: invalid Apexly proxy signature.", {status:403,headers:{"Cache-Control":"no-store"}});
       return serveWebsite(request, env, customerHost);
     }
-    if (hostname === "convex-project.abrdns.com" || hostname === "www.convex-project.abrdns.com") {
+    if (hostname === "convex-project.cc.cd" || hostname === "www.convex-project.cc.cd") {
       const publishedPath = await serveMainDomainPath(request, env);
       if (publishedPath) return publishedPath;
       return proxyStudioApp(request);
@@ -678,10 +678,10 @@ export default {
     // Public, read-only platform health endpoint used by the live status page.
     if (url.pathname === "/health" && (request.method === "GET" || request.method === "HEAD")) {
       const checks = [
-        {id:"project",name:"Project",url:"https://www.convex-project.abrdns.com/"},
-        {id:"presentr",name:"Project Present",url:"https://www.convex-project.abrdns.com/present/"},
-        {id:"siteify",name:"Project Sites",url:"https://www.convex-project.abrdns.com/sites/"},
-        {id:"formr",name:"Project Forms",url:"https://www.convex-project.abrdns.com/forms/"},
+        {id:"project",name:"Project",url:"https://www.convex-project.cc.cd/"},
+        {id:"presentr",name:"Project Present",url:"https://www.convex-project.cc.cd/present/"},
+        {id:"siteify",name:"Project Sites",url:"https://www.convex-project.cc.cd/sites/"},
+        {id:"formr",name:"Project Forms",url:"https://www.convex-project.cc.cd/forms/"},
         {id:"firebase-auth",name:"Firebase Authentication",url:"https://identitytoolkit.googleapis.com/$discovery/rest?version=v1"},
         {id:"firestore",name:"Cloud Firestore",url:"https://firestore.googleapis.com/$discovery/rest?version=v1"},
         {id:"firebase-storage",name:"Firebase Storage",url:"https://firebasestorage.googleapis.com/$discovery/rest?version=v1"},
