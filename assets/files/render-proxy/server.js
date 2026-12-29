@@ -19,7 +19,7 @@ const server = http.createServer(async (req, res) => {
   const suffix = ".is-sites.abrdns.com";
   const isPlatformRoot = originalHost === "is-sites.abrdns.com";
   const isHelpCenter = originalHost === "help.interactivestudio.abrdns.com";
-  const isMainSite = originalHost === "convex-project.abrdns.com" || originalHost === "www.convex-project.abrdns.com";
+  const isMainSite = originalHost === "convex-project.cc.cd" || originalHost === "www.convex-project.cc.cd";
   const label = originalHost.endsWith(suffix) ? originalHost.slice(0, -suffix.length) : "";
   if (!isPlatformRoot && !isHelpCenter && !isMainSite && (!label || label.includes(".") || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
@@ -30,7 +30,7 @@ const server = http.createServer(async (req, res) => {
   // but send visitors to the main Interactive Studio website.
   if (isPlatformRoot) {
     res.writeHead(302, {
-      location: "https://www.convex-project.abrdns.com" + req.url,
+      location: "https://www.convex-project.cc.cd" + req.url,
       "cache-control": "no-store"
     });
     return res.end();
