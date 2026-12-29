@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8ff">
+<meta name="description" content="One connected creative workspace for presentations, websites, forms, visual design and app building.">
+<title>Project — Make something brilliant</title>
+<link rel="icon" href="/assets/images/modernp-tab.png">
+<link rel="stylesheet" href="/assets/files/style.css?v=20261205-rebuild">
+<link rel="stylesheet" href="/assets/files/project-reference-ui.css?v=20261205-3">
+<script src="/assets/files/router.js?v=20261205-layout" defer></script>
+<script src="/assets/files/app.js?v=20261205-rebuild" defer></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#20213a;--muted:#686b83;--line:#e7e8f2;--purple:#6957e8;--blue:#4779ee;--coral:#ff806d;--teal:#3bbeb0;--yellow:#ffc85c;--lav:#f0edff;--paper:#f7f8ff;--display:Manrope,Inter,sans-serif;--body:"DM Sans",Inter,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper)}
+body.marketing{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.marketing a{color:inherit;text-decoration:none}
+.announcement{min-height:34px;background:#272747;color:#fff;display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 18px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.12em}
+.announcement i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #3bbeb026}
+.marketing-nav{height:76px;padding:0 max(5.5%,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:30;background:#ffffffdf;backdrop-filter:blur(20px);border-bottom:1px solid #e8e9f2}
+.marketing-brand{display:flex;align-items:center;gap:10px;font:800 19px var(--display);letter-spacing:-.06em}
+.marketing-brand img{width:34px;height:34px;object-fit:contain}
+.marketing-navlinks,.marketing-actions{display:flex;align-items:center;gap:30px}
+.marketing-navlinks a,.marketing-signin{font-size:12px;font-weight:700;color:#656780;transition:color .2s}
+.marketing-navlinks a:hover,.marketing-signin:hover{color:var(--purple)}
+.marketing-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:47px;padding:0 21px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--purple),#8b62e9 60%,#a45cda);color:#fff!important;font-size:12px;font-weight:800;box-shadow:0 9px 22px #6957e83b;transition:transform .2s,box-shadow .2s}
+.marketing-cta span{font-size:17px}.marketing-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px #6957e84d}
+.marketing-hero{max-width:1600px;margin:auto;padding:85px 6% 78px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);gap:5%;align-items:center;min-height:690px;position:relative}
+.marketing-hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#e9e4ff 0,rgba(233,228,255,0) 70%);top:0;left:-250px;pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:650px}
+.hero-label,.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#6858d9;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-label:before{content:"";width:20px;height:3px;border-radius:4px;background:var(--coral)}
+.hero-copy h1{font:800 clamp(64px,7.4vw,112px)/.94 var(--display);letter-spacing:-.09em;margin:25px 0 25px;color:#242442}
+.hero-copy h1 span{background:linear-gradient(100deg,#6957e8 0%,#9b62e8 48%,#ff806d 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-copy>p{max-width:480px;color:var(--muted);font-size:16px;line-height:1.85;margin:0 0 30px}
+.hero-buttons{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero-secondary{font-size:12px;font-weight:800;color:#565873;border-bottom:1px solid #bfc0d0;padding:8px 0}
+.hero-secondary span{color:var(--purple);margin-left:8px}
+.hero-note{margin-top:23px;color:#888aa0;font-size:11px}
+.hero-art{position:relative;min-height:500px;display:grid;place-items:center;isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:min(90%,520px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e8e4ff,#dff6f3 55%,#fff0e8);z-index:-2}
+.hero-art:after{content:"";position:absolute;inset:4% 2% 3% 8%;border:1px solid #d8d6f1;border-radius:48%;transform:rotate(-18deg);z-index:-1}
+.product-window{width:min(100%,660px);background:#fff;border:1px solid #e3e3f0;border-radius:18px;box-shadow:0 35px 90px #37345d20;overflow:hidden;transform:rotate(1deg)}
+.window-bar{height:47px;border-bottom:1px solid #ececf4;display:flex;align-items:center;padding:0 16px;gap:7px;background:#fcfcff}
+.window-dot{width:8px;height:8px;border-radius:50%;background:#c8c8d9}.window-dot:first-child{background:#ff8a7b}.window-dot:nth-child(2){background:#ffc85c}.window-dot:nth-child(3){background:#55c8ad}
+.window-title{margin-left:10px;color:#777991;font-size:9px;font-weight:700}
+.window-share{margin-left:auto;background:#6957e8;color:#fff;padding:7px 12px;border-radius:7px;font-size:9px;font-weight:800}
+.window-body{display:grid;grid-template-columns:112px minmax(0,1fr) 105px;min-height:345px;background:#f5f5fb}
+.window-side{padding:17px 10px;background:#fff;border-right:1px solid #e9e9f2}.window-side.right{border-right:0;border-left:1px solid #e9e9f2}
+.window-side small{display:block;color:#9293a8;font-size:8px;font-weight:800;letter-spacing:.12em;margin-bottom:13px}
+.window-layer{height:27px;border-radius:6px;margin:5px 0;padding:6px 7px;color:#777991;font-size:8px;white-space:nowrap}
+.window-layer.active{background:#eeebff;color:#6654dc}
+.window-canvas{display:grid;place-items:center;padding:25px}
+.slide-preview{width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#fff 0%,#f7f4ff 60%,#fff1ed 100%);border:1px solid #e7e3f4;border-radius:9px;box-shadow:0 10px 26px #29254d0d;padding:10%;display:flex;flex-direction:column;justify-content:center}
+.slide-preview small{font-size:8px;color:#e17b70;font-weight:800;letter-spacing:.14em}
+.slide-preview strong{font:800 clamp(21px,2.7vw,36px)/1.02 var(--display);letter-spacing:-.07em;margin:14px 0 10px;color:#282747}
+.slide-preview p{font-size:9px;line-height:1.65;color:#777991;max-width:230px}
+.window-control{height:6px;border-radius:5px;background:#e8e8f3;margin:13px 0}.window-control.short{width:60%}
+.window-color{display:flex;gap:5px;margin-top:20px}.window-color i{width:16px;height:16px;border-radius:5px;background:var(--purple)}.window-color i:nth-child(2){background:var(--coral)}.window-color i:nth-child(3){background:var(--teal)}
+.float-note{position:absolute;right:-2%;bottom:7%;padding:14px 18px;background:#fff;border:1px solid #e5e3f1;border-radius:12px;box-shadow:0 14px 34px #29254d16;font-size:10px;color:#777991;transform:rotate(-3deg)}
+.float-note b{display:block;color:#292747;font:800 12px var(--display);margin-bottom:3px}
+.marketing-proof{border-block:1px solid #e7e7f1;padding:23px 6%;display:flex;justify-content:center;align-items:center;gap:12px;text-align:center;color:#777991;font-size:10px;font-weight:700;letter-spacing:.04em;background:#fff}
+.marketing-proof strong{color:#292747}
+.marketing-section{max-width:1600px;margin:auto;padding:100px 6%}
+.section-intro{max-width:680px;margin-bottom:45px}.section-intro h2,.workflow-inner h2,.showcase-copy h2,.faq-inner h2,.marketing-bottom h2{font:800 clamp(38px,5vw,68px)/1.02 var(--display);letter-spacing:-.075em;margin:16px 0;color:#292747}
+.section-intro h2 em,.marketing-bottom h2 em{font-style:normal;color:var(--purple)}
+.section-intro p,.workflow-inner>div>p{font-size:14px;line-height:1.85;color:var(--muted);max-width:550px}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.product-card{position:relative;min-height:275px;padding:23px 20px;background:#fff;border:1px solid #e8e8f2;border-radius:16px;display:flex;flex-direction:column;transition:transform .22s,border-color .22s,box-shadow .22s}
+.product-card:hover{transform:translateY(-6px);border-color:#c8c0ff;box-shadow:0 18px 42px #39346b16}
+.product-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:25px;border-radius:14px;background:#f0edff}.product-card:nth-child(2) .product-icon{background:#e8f2ff}.product-card:nth-child(3) .product-icon{background:#e4f7f3}.product-card:nth-child(4) .product-icon{background:#fff0e9}.product-card:nth-child(5) .product-icon{background:#fff5d9}
+.product-icon img{width:38px;height:38px;object-fit:contain}
+.product-card h3{font:800 16px var(--display);letter-spacing:-.045em;margin:0 0 8px;color:#292747}
+.product-card p{font-size:11px;line-height:1.75;color:#777991;margin:0 0 20px}
+.product-card a{margin-top:auto;display:inline-flex;align-items:center;gap:7px;color:#6858d9;font-size:10px;font-weight:800}
+.product-card a:hover{color:#ed786d}
+.workflow-section{background:linear-gradient(115deg,#eeecff 0%,#e8f8f5 100%);border-block:1px solid #e2e3f0}
+.workflow-inner{max-width:1600px;margin:auto;padding:95px 6%;display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:center}
+.workflow-inner h2{margin:15px 0 18px}
+.workflow-list{display:grid;border-top:1px solid #d7d8e8}
+.workflow-row{display:grid;grid-template-columns:42px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid #d7d8e8}
+.workflow-row>span{font-size:10px;font-weight:800;color:#806de4;padding-top:4px}
+.workflow-row h3{font:800 15px var(--display);margin:0 0 5px;color:#292747}
+.workflow-row p{font-size:11px;line-height:1.75;color:#73758d;margin:0}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #e7e7f1}
+.detail-item{padding:27px 28px 30px 0;min-height:220px}.detail-item+.detail-item{padding-left:28px;border-left:1px solid #e7e7f1}
+.detail-number{font-size:9px;font-weight:800;letter-spacing:.1em;color:#7b68df}
+.detail-item h3{font:800 21px/1.15 var(--display);letter-spacing:-.055em;margin:20px 0 9px;color:#292747}
+.detail-item p{font-size:11px;line-height:1.8;color:#777991}.detail-item a{display:inline-block;margin-top:12px;color:#6957e8;font-size:10px;font-weight:800}
+.showcase-section{background:#272747;color:#fff;overflow:hidden}
+.showcase-inner{max-width:1600px;margin:auto;padding:100px 6%;display:grid;grid-template-columns:.82fr 1.18fr;gap:7%;align-items:center}
+.showcase-copy .eyebrow{color:#a9a0ff}.showcase-copy h2{color:#fff;margin:18px 0}.showcase-copy>p{color:#c9c9dc;font-size:12px;line-height:1.85;max-width:400px}
+.showcase-copy ul{list-style:none;padding:0;margin:25px 0 0;display:grid;gap:11px;color:#e0e0ef;font-size:11px}.showcase-copy li:before{content:"✦";color:#ff927f;margin-right:11px}
+.showcase-ui{background:#fff;border:1px solid #ffffff4a;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #09091c55;transform:rotate(1deg)}
+.showcase-top{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e8f2;font-size:9px;font-weight:700;color:#383854}
+.showcase-status{color:#1c9b83}.showcase-content{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;min-height:300px}
+.showcase-sidebar,.showcase-inspector{padding:16px 11px;color:#81839a;background:#fafaff}.showcase-sidebar{border-right:1px solid #e9e9f2;display:flex;flex-direction:column;gap:10px}.showcase-sidebar b,.showcase-inspector b{font-size:8px;letter-spacing:.1em;color:#777991}.showcase-sidebar i,.showcase-inspector i{font-style:normal;font-size:8px}.showcase-sidebar .selected{color:#6957e8;background:#efedff;border-radius:5px;padding:6px}.showcase-inspector{border-left:1px solid #e9e9f2;display:flex;flex-direction:column;gap:13px}.showcase-inspector span{height:5px;border-radius:4px;background:#e8e8f2}.showcase-inspector .swatch{width:22px;height:22px;background:var(--coral);border-radius:6px}
+.showcase-page{padding:20px;background:linear-gradient(145deg,#f7f5ff,#f0faf8)}.showcase-page-nav{font-size:7px;color:#74758d;font-weight:800;letter-spacing:.06em}.showcase-page-copy{padding:35px 8px}.showcase-page-copy small{font-size:7px;font-weight:800;color:#ed8273;letter-spacing:.1em}.showcase-page-copy strong{display:block;font:800 clamp(20px,2.4vw,31px)/1.04 var(--display);letter-spacing:-.07em;color:#292747;margin:10px 0}.showcase-page-copy p{font-size:8px;color:#777991}.showcase-page-copy em{font-size:8px;color:#6957e8;font-style:normal;font-weight:800}
+.principles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.principles-grid>div{padding:23px;background:#fff;border:1px solid #e8e8f2;border-radius:14px}.principles-grid b{font-size:10px;color:#8a78e6}.principles-grid h3{font:800 15px var(--display);margin:17px 0 6px;color:#292747}.principles-grid p{font-size:11px;color:#777991;line-height:1.75}
+.faq-section{background:#fff;border-top:1px solid #e8e8f2}.faq-inner{max-width:1300px;margin:auto;padding:95px 6%;display:grid;grid-template-columns:.75fr 1.25fr;gap:9%}.faq-inner h2{margin:15px 0}.faq-inner>div>p{font-size:12px;color:#777991}
+.marketing-faq details{border-bottom:1px solid #e8e8f2;padding:18px 0}.marketing-faq summary{cursor:pointer;list-style:none;font-size:13px;font-weight:800;color:#292747}.marketing-faq summary::-webkit-details-marker{display:none}.marketing-faq summary:after{content:"＋";float:right;color:#6957e8;font-size:17px}.marketing-faq details[open] summary:after{content:"−"}.marketing-faq p{font-size:11px;color:#777991;line-height:1.8;max-width:650px}
+.marketing-bottom{padding:100px 24px;text-align:center;background:linear-gradient(115deg,#e9e6ff,#e2f7f3 60%,#fff0e8)}.marketing-bottom h2{margin:0 0 12px}.marketing-bottom p{color:#74758d;font-size:13px;margin:0 0 24px}
+.marketing-footer{padding:24px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#272747;color:#c7c7dc;font-size:10px}.marketing-footer nav{display:flex;gap:19px;flex-wrap:wrap}.marketing-footer a:hover{color:#fff}
+@media(max-width:1100px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.marketing-hero{gap:3%;grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr)}}
+@media(max-width:800px){.marketing-hero{grid-template-columns:1fr;padding-top:65px;min-height:0}.hero-art{min-height:420px}.workflow-inner,.showcase-inner,.faq-inner{grid-template-columns:1fr;gap:35px}.detail-grid{grid-template-columns:1fr}.detail-item,.detail-item+.detail-item{padding:22px 0;border-left:0;border-bottom:1px solid #e7e7f1}.principles-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.marketing-nav{height:auto;min-height:65px;padding:10px 15px;flex-wrap:wrap;gap:10px}.marketing-navlinks{order:3;flex:1 0 100%;overflow:auto;gap:20px;padding:8px 0 2px}.marketing-actions{gap:12px;margin-left:auto}.marketing-signin{font-size:11px}.marketing-cta{min-height:42px;padding:0 15px}.marketing-hero{padding:55px 6% 45px}.hero-copy h1{font-size:clamp(58px,14vw,84px)}.hero-copy>p{font-size:14px}.hero-art{min-height:310px}.window-body{grid-template-columns:78px minmax(0,1fr) 70px;min-height:250px}.window-side{padding:12px 6px}.window-layer{font-size:6px;padding:6px 4px}.window-canvas{padding:12px}.slide-preview strong{font-size:22px}.float-note{right:0;bottom:0}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{min-height:245px;padding:16px}.product-card p{font-size:10px}.marketing-section,.workflow-inner,.showcase-inner,.faq-inner{padding:68px 6%}.section-intro h2,.workflow-inner h2,.showcase-copy h2,.faq-inner h2{font-size:39px}.showcase-content{grid-template-columns:76px minmax(0,1fr) 68px;min-height:240px}.showcase-sidebar,.showcase-inspector{padding:11px 6px}.showcase-page{padding:13px}.showcase-page-copy{padding:25px 5px}.principles-grid{grid-template-columns:1fr 1fr;gap:9px}.principles-grid>div{padding:16px}.marketing-footer{align-items:flex-start;flex-direction:column}.marketing-proof{font-size:9px;flex-wrap:wrap}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr}.marketing-navlinks{gap:14px}.marketing-navlinks a{font-size:11px}.marketing-actions{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.hero-art:before{animation:orb 9s ease-in-out infinite alternate}.float-note{animation:float 6s ease-in-out infinite}@keyframes orb{to{transform:scale(1.04) rotate(5deg)}}@keyframes float{50%{translate:0 -9px}}}
+</style>
+<script>
+(function(){var routes={"presentr.convex-project.abrdns.com":"/present/","www.presentr.convex-project.abrdns.com":"/present/","siteify.convex-project.abrdns.com":"/sites/new/","www.siteify.convex-project.abrdns.com":"/sites/new/","formr.convex-project.abrdns.com":"/forms/new/","www.formr.convex-project.abrdns.com":"/forms/new/"};var target=routes[location.hostname.toLowerCase()];if(target&&(location.pathname==="/"||location.pathname==="/index.html"))location.replace("https://convex-project.abrdns.com"+target)})();
+</script>
+<link rel="stylesheet" href="/assets/files/convex-overrides.css?v=20261215-2">
+</head>
+<body class="page-body marketing">
+<div class="announcement"><i></i><span>PROJECT IS FREE TO USE</span><span>·</span><span>ONE WORKSPACE. FIVE WAYS TO MAKE.</span></div>
+<header class="marketing-nav">
+<a class="marketing-brand" href="/" data-route="/" aria-label="Project home"><img src="/assets/images/modernp-hdr.png" alt=""><span>Project</span></a>
+<nav class="marketing-navlinks"><a href="/products/" data-route="/products/">Products</a><a href="/solutions/" data-route="/solutions/">Solutions</a><a href="/resources/" data-route="/resources/">Resources</a></nav>
+<div class="marketing-actions"><a class="marketing-signin" href="/login/" data-route="/login/">Sign in</a><a class="marketing-cta" href="/register/personal/" data-route="/register/personal/">Get started <span>↗</span></a></div>
+</header>
+<main>
+<section class="marketing-hero"><div class="hero-copy"><div class="hero-label">ONE WORKSPACE. FIVE PRODUCTS.</div><h1>Big ideas.<br><span>Made real.</span></h1><p>From the first sketch to the final share link, Project gives you the creative tools to make presentations, websites, forms, designs and apps — all in one connected workspace.</p><div class="hero-buttons"><a class="marketing-cta" href="/register/personal/" data-route="/register/personal/">Start creating <span>↗</span></a><a class="hero-secondary" href="/products/" data-route="/products/">Explore the workspace <span>→</span></a></div><div class="hero-note">Free to use. One account. Your work, all together.</div></div>
+<div class="hero-art" aria-label="Illustration of the Project creative workspace"><div class="product-window"><div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-title">Project / Untitled presentation</span><span class="window-share">Share ↗</span></div><div class="window-body"><aside class="window-side"><small>SLIDES</small><div class="window-layer active">01 &nbsp; Intro</div><div class="window-layer">02 &nbsp; The idea</div><div class="window-layer">03 &nbsp; Next steps</div><div class="window-layer">＋ Add slide</div></aside><div class="window-canvas"><div class="slide-preview"><small>INTRODUCTION</small><strong>Ideas move<br>people forward.</strong><p>Bring your story to life with presentations that invite people in.</p></div></div><aside class="window-side right"><small>DESIGN</small><div class="window-control"></div><div class="window-control short"></div><div class="window-control"></div><div class="window-color"><i></i><i></i><i></i></div></aside></div></div><div class="float-note"><b>Made to be shared.</b>Present, publish and explore.</div></div></section>
+<div class="marketing-proof"><strong>Five focused products. One connected workspace.</strong><span>✦ Create</span><span>✦ Collaborate</span><span>✦ Publish</span><span>✦ Share</span></div>
+<section class="marketing-section"><div class="section-intro"><div class="eyebrow">The creative workspace</div><h2>One place to make<br><em>what's next.</em></h2><p>Five focused tools, connected by one account and one workspace. Pick the right tool for the job, then bring everything together.</p></div><div class="product-grid">
+<article class="product-card"><div class="product-icon"><img src="/assets/images/project-present.svg" alt="Project Present"></div><h3>Project Present</h3><p>Build interactive presentations with branching decisions, presenter controls and a dedicated audience view.</p><a href="/present/" data-route="/present/">Explore Present ↗</a></article>
+<article class="product-card"><div class="product-icon"><img src="/assets/images/project-sites.svg" alt="Project Sites"></div><h3>Project Sites</h3><p>Design responsive websites in a visual editor, then publish them to a Project address.</p><a href="/sites/new/" data-route="/sites/new/">Explore Sites ↗</a></article>
+<article class="product-card"><div class="product-icon"><img src="/assets/images/project-forms.svg" alt="Project Forms"></div><h3>Project Forms</h3><p>Create forms, collect responses and keep the information you gather organised.</p><a href="/forms/new/" data-route="/forms/new/">Explore Forms ↗</a></article>
+<article class="product-card"><div class="product-icon"><img src="/assets/images/project-canvas.svg" alt="Product Canvas"></div><h3>Product Canvas</h3><p>Design interfaces, layouts and visual concepts on a flexible, Figma-style canvas.</p><a href="/canvas/" data-route="/canvas/">Explore Canvas ↗</a></article>
+<article class="product-card"><div class="product-icon"><img src="/assets/images/project-ready.svg" alt="Project Ready"></div><h3>Project Ready</h3><p>Build apps and interactive models with code, run them live and prepare them for production.</p><a href="/ready/" data-route="/ready/">Explore Ready ↗</a></article>
+</div></section>
+<section class="workflow-section"><div class="workflow-inner"><div><div class="eyebrow">A better way to work</div><h2>From spark<br>to <em>something real.</em></h2><p>Move from planning to making to sharing without juggling disconnected tools or losing the thread of your idea.</p></div><div class="workflow-list"><div class="workflow-row"><span>01</span><div><h3>Start anywhere</h3><p>Open a blank presentation, website, form or canvas and shape it around your idea.</p></div></div><div class="workflow-row"><span>02</span><div><h3>Make it yours</h3><p>Use focused editing tools, clear controls and flexible layouts to get every detail right.</p></div></div><div class="workflow-row"><span>03</span><div><h3>Put it into the world</h3><p>Present live, share your work or publish a website when it is ready.</p></div></div></div></div></section>
+<section class="marketing-section"><div class="section-intro"><div class="eyebrow">Made for the whole process</div><h2>Think it. Shape it.<br><em>Share it.</em></h2><p>Project gives every part of the creative process a home, from the rough first thought to the finished experience.</p></div><div class="detail-grid"><article class="detail-item"><span class="detail-number">01 / DESIGN</span><h3>Give your ideas structure.</h3><p>Lay out your story with slides, clear visual hierarchy and focused editing tools. Keep the message front and centre.</p><a href="/present/" data-route="/present/">Explore Present ↗</a></article><article class="detail-item"><span class="detail-number">02 / BUILD</span><h3>Make a space of your own.</h3><p>Arrange page sections, edit content and check desktop, tablet and mobile layouts in the website builder.</p><a href="/sites/" data-route="/sites/">Explore Sites ↗</a></article><article class="detail-item"><span class="detail-number">03 / CONNECT</span><h3>Keep the whole project moving.</h3><p>Collect responses, build working prototypes and bring your visual ideas into a live experience.</p><a href="/products/" data-route="/products/">Explore all products ↗</a></article></div></section>
+<section class="showcase-section"><div class="showcase-inner"><div class="showcase-copy"><div class="eyebrow">A workspace that stays out of your way</div><h2>Room to think.<br>Tools when you need them.</h2><p>Keep your canvas at the centre. Pages, layers and settings stay organised around it, so the interface supports the work instead of competing with it.</p><ul><li>Clear, predictable editing controls</li><li>Responsive previews for different screens</li><li>Simple routes between your projects</li></ul></div><div class="showcase-ui"><div class="showcase-top"><span>Untitled website</span><span class="showcase-status">● Saved</span></div><div class="showcase-content"><div class="showcase-sidebar"><b>LAYERS</b><i class="selected">◫ &nbsp; Hero</i><i>▤ &nbsp; Features</i><i>▧ &nbsp; Footer</i><b>INSERT</b><i>＋ &nbsp; Section</i></div><div class="showcase-page"><div class="showcase-page-nav">STUDIO&nbsp;&nbsp;&nbsp;&nbsp; About&nbsp;&nbsp; Work&nbsp;&nbsp; Contact</div><div class="showcase-page-copy"><small>DESIGN YOUR NEXT MOVE</small><strong>Make room<br>for what's next.</strong><p>A simple page, shaped around your message.</p><em>Explore more ↗</em></div></div><div class="showcase-inspector"><b>DESIGN</b><i>Width</i><span></span><i>Spacing</i><span></span><i>Colour</i><span class="swatch"></span></div></div></div></div></section>
+<section class="marketing-section"><div class="section-intro"><div class="eyebrow">Thoughtful by default</div><h2>Simple to start.<br><em>Room to grow.</em></h2></div><div class="principles-grid"><div><b>01</b><h3>Clarity first</h3><p>Clean layouts and clear controls make it easier to focus on what you are creating.</p></div><div><b>02</b><h3>Made to adapt</h3><p>Build for a large screen, then refine the experience for tablets and phones.</p></div><div><b>03</b><h3>Ready to share</h3><p>Move from private draft to presentation or published website when you are ready.</p></div><div><b>04</b><h3>One connected space</h3><p>Keep your creative work together, without switching between separate accounts.</p></div></div></section>
+<section class="faq-section"><div class="faq-inner"><div><div class="eyebrow">A few quick answers</div><h2>Good to know.</h2><p>New here? Here's the starting point.</p></div><div class="marketing-faq"><details><summary>What can I create with Project?</summary><p>Use Project Present for interactive presentations, Project Sites for websites, Project Forms for surveys, Product Canvas for visual design and Project Ready for code-driven apps.</p></details><details><summary>Can I publish a website?</summary><p>Yes. Project Sites supports publishing to a Project address, with custom-domain setup for domains you own.</p></details><details><summary>Is Project free?</summary><p>Yes. The workspace is designed to be free to use.</p></details><details><summary>Can I present to an audience?</summary><p>Yes. Presentations include separate presenter and audience experiences.</p></details></div></div></section>
+<section class="marketing-bottom"><h2>Got an idea?<br><em>Let's make it real.</em></h2><p>Your next project can start right here.</p><a class="marketing-cta" href="/register/personal/" data-route="/register/personal/">Get started for free <span>↗</span></a></section>
+</main>
+<footer class="marketing-footer"><span>© <span data-year>2026</span> Project · A Convex, LLC company</span><nav><a href="/products/" data-route="/products/">Products</a><a href="/help/" data-route="/help/">Help</a><a href="/legal/privacy-policy/" data-route="/legal/privacy-policy/">Privacy</a><a href="/legal/terms-of-service/" data-route="/legal/terms-of-service/">Terms</a><a href="https://github.com/AquaTheCanary/project">GitHub</a></nav></footer>
+</body></html>
